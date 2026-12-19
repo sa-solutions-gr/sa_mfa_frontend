@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.0" xmlns="urn:oasis:names:tc:xliff:document:1.0">
+    <file source-language="en" datatype="plaintext" original="messages" date="2025-01-22T12:00:00Z" product-name="sa_mfa_frontend">
+        <header/>
+        <body>
+            <!-- fe_users table fields -->
+            <trans-unit id="fe_users.tx_samfafrontend_config">
+                <source>MFA Configuration</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

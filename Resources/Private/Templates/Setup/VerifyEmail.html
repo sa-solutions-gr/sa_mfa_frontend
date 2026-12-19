@@ -1,0 +1,60 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Main">
+    <div class="mfa-verify-container">
+        <h1><f:translate key="verifyEmail.title" extensionName="SaMfaFrontend" /></h1>
+
+        <f:flashMessages />
+
+        <div class="verify-intro">
+            <p><f:translate key="verifyEmail.codeSentTo" extensionName="SaMfaFrontend" /></p>
+            <p class="email-display"><strong>{email}</strong></p>
+            <p><f:translate key="verifyEmail.enterCodeBelow" extensionName="SaMfaFrontend" /></p>
+        </div>
+
+        <div class="verify-form-container">
+            <f:form action="confirmEmail" method="post" class="verify-form">
+                <div class="form-group">
+                    <label for="code"><f:translate key="verifyEmail.codeLabel" extensionName="SaMfaFrontend" /></label>
+                    <f:form.textfield
+                        name="code"
+                        id="code"
+                        placeholder="000000"
+                        class="code-input"
+                        required="required"
+                        additionalAttributes="{inputmode: 'numeric', autocomplete: 'off', maxlength: '6'}"
+                    />
+                    <small class="form-text"><f:translate key="verifyEmail.codeHelp" extensionName="SaMfaFrontend" /></small>
+                </div>
+
+                <div class="form-actions">
+                    <f:form.submit value="{f:translate(key: 'verifyEmail.submitButton', extensionName: 'SaMfaFrontend')}" class="btn btn-primary" />
+                    <f:link.action action="index" class="btn btn-secondary">
+                        <f:translate key="general.cancel" extensionName="SaMfaFrontend" />
+                    </f:link.action>
+                </div>
+            </f:form>
+
+            <div class="resend-section">
+                <p><f:translate key="general.didntReceiveCode" extensionName="SaMfaFrontend" /></p>
+                <f:link.action action="resendSetupCode" class="btn btn-link">
+                    <f:translate key="general.resendCode" extensionName="SaMfaFrontend" />
+                </f:link.action>
+            </div>
+        </div>
+
+        <div class="info-box info-box-warning">
+            <h3><f:translate key="verifyEmail.importantInfo" extensionName="SaMfaFrontend" /></h3>
+            <ul>
+                <li><f:translate key="verifyEmail.codeValidFor" extensionName="SaMfaFrontend" arguments="{0: mfaSettings.codeValidityMinutes}" /></li>
+                <li><f:translate key="verifyEmail.attemptsAvailable" extensionName="SaMfaFrontend" arguments="{0: mfaSettings.maxAttempts}" /></li>
+                <li><f:translate key="security.checkSpam" extensionName="SaMfaFrontend" /></li>
+                <li><f:translate key="security.checkEmail" extensionName="SaMfaFrontend" /></li>
+            </ul>
+        </div>
+    </div>
+</f:section>
+
+</html>

@@ -1,0 +1,9 @@
+/.Build/
+/vendor/
+/public/
+/var/
+/composer.lock
+.idea/
+.vscode/
+.DS_Store
+*:Zone.Identifier

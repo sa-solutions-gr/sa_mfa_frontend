@@ -1,0 +1,676 @@
+/**
+ * SA MFA Frontend - Stylesheet
+ * Multi-Factor Authentication for TYPO3 v11 Frontend
+ *
+ * @package SASolutions\SaMfaFrontend
+ */
+
+/* ==========================================================================
+   CSS CUSTOM PROPERTIES (Variables)
+   ========================================================================== */
+
+:root {
+    /* Colors - Primary */
+    --mfa-color-primary: #2196F3;
+    --mfa-color-primary-dark: #1976D2;
+    --mfa-color-primary-light: #e3f2fd;
+
+    /* Colors - Success */
+    --mfa-color-success: #4CAF50;
+    --mfa-color-success-bg: #d4edda;
+    --mfa-color-success-text: #155724;
+    --mfa-color-success-light: #f1f8f4;
+
+    /* Colors - Danger */
+    --mfa-color-danger: #f44336;
+    --mfa-color-danger-dark: #d32f2f;
+    --mfa-color-danger-bg: #f8d7da;
+    --mfa-color-danger-text: #721c24;
+    --mfa-color-danger-light: #ffebee;
+
+    /* Colors - Warning */
+    --mfa-color-warning: #ffc107;
+    --mfa-color-warning-dark: #f57c00;
+    --mfa-color-warning-bg: #fff8e1;
+    --mfa-color-warning-text: #856404;
+
+    /* Colors - Info */
+    --mfa-color-info: #0c5460;
+    --mfa-color-info-bg: #d1ecf1;
+    --mfa-color-info-border: #bee5eb;
+
+    /* Colors - Neutral */
+    --mfa-color-text: #333;
+    --mfa-color-text-muted: #666;
+    --mfa-color-text-light: #6c757d;
+    --mfa-color-border: #e0e0e0;
+    --mfa-color-border-dark: #dee2e6;
+    --mfa-color-bg: #fff;
+    --mfa-color-bg-light: #f5f5f5;
+    --mfa-color-bg-gray: #f8f9fa;
+
+    /* Colors - Secondary */
+    --mfa-color-secondary: #9E9E9E;
+    --mfa-color-secondary-dark: #757575;
+
+    /* Spacing */
+    --mfa-spacing-xs: 5px;
+    --mfa-spacing-sm: 10px;
+    --mfa-spacing-md: 15px;
+    --mfa-spacing-lg: 20px;
+    --mfa-spacing-xl: 25px;
+    --mfa-spacing-xxl: 30px;
+
+    /* Border Radius */
+    --mfa-radius-sm: 4px;
+    --mfa-radius-md: 8px;
+    --mfa-radius-lg: 20px;
+
+    /* Shadows */
+    --mfa-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    /* Transitions */
+    --mfa-transition: 0.3s ease;
+}
+
+
+
+/* ==========================================================================
+   SETUP CONTAINER
+   ========================================================================== */
+
+.mfa-setup-container {
+    padding: var(--mfa-spacing-lg);
+}
+
+.mfa-setup-container h1 {
+    color: var(--mfa-color-text);
+    margin-bottom: var(--mfa-spacing-lg);
+}
+
+/* ==========================================================================
+   INTRO BOXES
+   ========================================================================== */
+
+.mfa-intro,
+.setup-intro {
+    background: var(--mfa-color-primary-light);
+    border-left: 4px solid var(--mfa-color-primary);
+    padding: var(--mfa-spacing-md) var(--mfa-spacing-lg);
+    margin-bottom: var(--mfa-spacing-xxl);
+}
+
+.verify-intro {
+    background: var(--mfa-color-primary-light);
+    border-left: 4px solid var(--mfa-color-primary);
+    padding: var(--mfa-spacing-lg);
+    margin-bottom: var(--mfa-spacing-xxl);
+    text-align: center;
+}
+
+.verify-intro p {
+    margin: var(--mfa-spacing-sm) 0;
+    color: var(--mfa-color-text);
+}
+
+/* ==========================================================================
+   PROVIDER CARDS
+   ========================================================================== */
+
+.mfa-providers {
+    margin-bottom: var(--mfa-spacing-xxl);
+}
+
+.provider-card {
+    background: var(--mfa-color-bg);
+    border: 2px solid var(--mfa-color-border);
+    border-radius: var(--mfa-radius-md);
+    padding: var(--mfa-spacing-xl);
+    margin-bottom: var(--mfa-spacing-lg);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--mfa-spacing-lg);
+    align-items: center;
+    transition: border-color var(--mfa-transition);
+}
+
+.provider-card.active {
+    border-color: var(--mfa-color-success);
+    background: var(--mfa-color-success-light);
+}
+
+.provider-card.coming-soon {
+    opacity: 0.6;
+}
+
+/* Provider Icon */
+.provider-icon {
+    color: var(--mfa-color-text-muted);
+}
+
+.provider-card.active .provider-icon {
+    color: var(--mfa-color-success);
+}
+
+/* Provider Info */
+.provider-info h3 {
+    margin: 0 0 var(--mfa-spacing-sm) 0;
+    color: var(--mfa-color-text);
+}
+
+.provider-info p {
+    margin: 0;
+    color: var(--mfa-color-text-muted);
+    line-height: 1.5;
+}
+
+.configured-email {
+    margin-top: var(--mfa-spacing-sm) !important;
+    font-size: 14px;
+}
+
+/* Provider Actions */
+.provider-actions {
+    display: flex;
+    gap: var(--mfa-spacing-sm);
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   STATUS BADGES
+   ========================================================================== */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--mfa-spacing-xs) 12px;
+    border-radius: var(--mfa-radius-lg);
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: var(--mfa-spacing-sm);
+}
+
+.status-badge.status-active {
+    background: var(--mfa-color-success-bg);
+    color: var(--mfa-color-success-text);
+}
+
+.status-badge.status-inactive {
+    background: var(--mfa-color-danger-bg);
+    color: var(--mfa-color-danger-text);
+}
+
+.badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    display: inline-block;
+    margin-right: var(--mfa-spacing-xs);
+}
+
+.badge-coming-soon {
+    font-size: 12px;
+    background: var(--mfa-color-warning);
+    color: var(--mfa-color-text);
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: normal;
+}
+
+/* ==========================================================================
+   ALERTS
+   ========================================================================== */
+
+.alert {
+    padding: var(--mfa-spacing-md) var(--mfa-spacing-lg);
+    border-radius: var(--mfa-radius-sm);
+    margin-bottom: var(--mfa-spacing-lg);
+    border: 1px solid transparent;
+}
+
+.alert-success {
+    background: var(--mfa-color-success-bg);
+    border-color: #c3e6cb;
+    color: var(--mfa-color-success-text);
+}
+
+.alert-danger {
+    background: var(--mfa-color-danger-bg);
+    border-color: #f5c6cb;
+    color: var(--mfa-color-danger-text);
+}
+
+.alert-warning {
+    background: #fff3cd;
+    border-color: #ffeaa7;
+    color: var(--mfa-color-warning-text);
+}
+
+.alert-info {
+    background: var(--mfa-color-info-bg);
+    border-left: 4px solid var(--mfa-color-info);
+    color: var(--mfa-color-info);
+}
+
+/* ==========================================================================
+   FORMS
+   ========================================================================== */
+
+.setup-form-container,
+.verify-form-container {
+    background: var(--mfa-color-bg);
+    border: 1px solid var(--mfa-color-border);
+    border-radius: var(--mfa-radius-md);
+    padding: var(--mfa-spacing-xxl);
+    margin-bottom: var(--mfa-spacing-lg);
+}
+
+.form-group {
+    margin-bottom: var(--mfa-spacing-lg);
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--mfa-color-text);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: var(--mfa-radius-sm);
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--mfa-color-primary);
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+}
+
+.form-text {
+    display: block;
+    margin-top: var(--mfa-spacing-xs);
+    color: var(--mfa-color-text-muted);
+    font-size: 14px;
+}
+
+.text-muted {
+    color: var(--mfa-color-text-light);
+}
+
+/* Code Input (special styling for 6-digit codes) */
+.code-input {
+    width: 100%;
+    padding: var(--mfa-spacing-lg);
+    border: 2px solid var(--mfa-color-border-dark);
+    border-radius: var(--mfa-radius-md);
+    font-size: 32px;
+    text-align: center;
+    letter-spacing: 12px;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    box-sizing: border-box;
+}
+
+.code-input:focus {
+    outline: none;
+    border-color: var(--mfa-color-primary);
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    gap: var(--mfa-spacing-sm);
+    margin-top: var(--mfa-spacing-xl);
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: var(--mfa-radius-sm);
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color var(--mfa-transition);
+    display: inline-block;
+}
+
+.btn-primary {
+    background: var(--mfa-color-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--mfa-color-primary-dark);
+}
+
+.btn-secondary {
+    background: var(--mfa-color-secondary);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: var(--mfa-color-secondary-dark);
+}
+
+.btn-danger {
+    background: var(--mfa-color-danger);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: var(--mfa-color-danger-dark);
+}
+
+.btn-link {
+    background: transparent;
+    color: var(--mfa-color-primary);
+    border: 1px solid var(--mfa-color-primary);
+    padding: var(--mfa-spacing-sm) var(--mfa-spacing-lg);
+    font-size: 14px;
+}
+
+.btn-link:hover {
+    background: var(--mfa-color-primary-light);
+}
+
+/* ==========================================================================
+   INFO BOXES
+   ========================================================================== */
+
+.info-box {
+    background: var(--mfa-color-bg-light);
+    padding: var(--mfa-spacing-lg);
+    border-radius: var(--mfa-radius-sm);
+    margin-bottom: var(--mfa-spacing-lg);
+}
+
+.info-box h3 {
+    margin-top: 0;
+    color: var(--mfa-color-text);
+    font-size: 16px;
+}
+
+.info-box ol,
+.info-box ul {
+    margin: var(--mfa-spacing-sm) 0 0 0;
+    padding-left: var(--mfa-spacing-lg);
+}
+
+.info-box li {
+    margin-bottom: 8px;
+    color: var(--mfa-color-text-muted);
+}
+
+/* Warning Info Box */
+.info-box.info-box-warning {
+    background: var(--mfa-color-warning-bg);
+    border-left: 4px solid var(--mfa-color-warning);
+}
+
+.info-box.info-box-warning h3 {
+    color: var(--mfa-color-warning-dark);
+}
+
+/* ==========================================================================
+   SECURITY NOTICE
+   ========================================================================== */
+
+.security-notice {
+    background: var(--mfa-color-warning-bg);
+    border-left: 4px solid var(--mfa-color-warning);
+    padding: var(--mfa-spacing-lg);
+    border-radius: var(--mfa-radius-sm);
+    margin-bottom: var(--mfa-spacing-lg);
+}
+
+.security-notice h3 {
+    margin-top: 0;
+    color: var(--mfa-color-warning-dark);
+}
+
+.security-notice ul {
+    margin: var(--mfa-spacing-sm) 0 0 0;
+    padding-left: var(--mfa-spacing-lg);
+}
+
+.security-notice li {
+    margin-bottom: 8px;
+    color: var(--mfa-color-text-muted);
+}
+
+/* ==========================================================================
+   DANGER ZONE
+   ========================================================================== */
+
+.danger-zone {
+    background: var(--mfa-color-danger-light);
+    border-left: 4px solid var(--mfa-color-danger);
+    padding: var(--mfa-spacing-lg);
+    border-radius: var(--mfa-radius-sm);
+}
+
+.danger-zone h3 {
+    margin-top: 0;
+    color: #c62828;
+}
+
+.danger-zone p {
+    color: var(--mfa-color-text-muted);
+    margin-bottom: var(--mfa-spacing-md);
+}
+
+/* ==========================================================================
+   EMAIL DISPLAY
+   ========================================================================== */
+
+.email-display {
+    font-size: 18px;
+    color: var(--mfa-color-primary);
+    padding: var(--mfa-spacing-sm);
+    background: var(--mfa-color-bg);
+    border-radius: var(--mfa-radius-sm);
+    margin: var(--mfa-spacing-md) 0;
+}
+
+/* ==========================================================================
+   RESEND SECTION
+   ========================================================================== */
+
+.resend-section {
+    margin-top: var(--mfa-spacing-xl);
+    padding-top: var(--mfa-spacing-xl);
+    border-top: 1px solid var(--mfa-color-border);
+    text-align: center;
+}
+
+.resend-section p {
+    margin: 0 0 var(--mfa-spacing-sm) 0;
+    color: var(--mfa-color-text-muted);
+}
+
+/* ==========================================================================
+   MFA VERIFICATION (Login Flow)
+   ========================================================================== */
+
+.mfa-verification {
+    background: var(--mfa-color-bg);
+    border: 1px solid var(--mfa-color-border-dark);
+    border-radius: var(--mfa-radius-md);
+    padding: var(--mfa-spacing-xxl);
+    box-shadow: var(--mfa-shadow-sm);
+}
+
+.mfa-header {
+    text-align: center;
+    margin-bottom: var(--mfa-spacing-xxl);
+}
+
+.mfa-header h2 {
+    color: var(--mfa-color-text);
+    margin-bottom: var(--mfa-spacing-sm);
+}
+
+.mfa-header p {
+    color: var(--mfa-color-text-muted);
+    font-size: 14px;
+}
+
+.mfa-form .form-group {
+    margin-bottom: var(--mfa-spacing-lg);
+}
+
+.mfa-form .code-input {
+    font-size: 24px;
+    letter-spacing: 8px;
+    padding: 12px;
+}
+
+.mfa-form .btn-primary {
+    width: 100%;
+}
+
+.mfa-help {
+    text-align: center;
+    margin-top: var(--mfa-spacing-lg);
+    padding-top: var(--mfa-spacing-lg);
+    border-top: 1px solid var(--mfa-color-border-dark);
+}
+
+.mfa-help p {
+    margin-bottom: var(--mfa-spacing-sm);
+    color: var(--mfa-color-text-muted);
+    font-size: 14px;
+}
+
+.mfa-help .btn-link {
+    background: none;
+    border: none;
+    text-decoration: underline;
+    padding: var(--mfa-spacing-xs) var(--mfa-spacing-sm);
+}
+
+.mfa-help .btn-link:hover {
+    color: var(--mfa-color-primary-dark);
+    background: none;
+}
+
+.mfa-info {
+    margin-top: var(--mfa-spacing-lg);
+    padding: var(--mfa-spacing-md);
+    background: var(--mfa-color-bg-gray);
+    border-left: 4px solid var(--mfa-color-warning);
+    border-radius: var(--mfa-radius-sm);
+}
+
+.mfa-info p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   FLASH MESSAGES (TYPO3)
+   ========================================================================== */
+
+.typo3-messages {
+    margin-bottom: var(--mfa-spacing-lg);
+}
+
+/* ==========================================================================
+   VERIFY CONTAINER
+   ========================================================================== */
+
+.mfa-verify-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: var(--mfa-spacing-lg);
+}
+
+.mfa-verify-container h1 {
+    color: var(--mfa-color-text);
+    margin-bottom: var(--mfa-spacing-lg);
+    text-align: center;
+}
+
+.mfa-verify-container .form-group label {
+    font-size: 16px;
+    margin-bottom: var(--mfa-spacing-sm);
+}
+
+.mfa-verify-container .form-text {
+    text-align: center;
+    margin-top: 8px;
+}
+
+.mfa-verify-container .form-actions .btn {
+    flex: 1;
+    padding: 14px 28px;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .tx-samfafrontend {
+        margin: 20px auto;
+        padding: var(--mfa-spacing-md);
+    }
+
+    .mfa-setup-container {
+        padding: var(--mfa-spacing-md);
+    }
+
+    .provider-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .provider-actions {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+
+    .code-input {
+        font-size: 24px;
+        letter-spacing: 8px;
+    }
+
+    .mfa-verify-container .code-input {
+        font-size: 24px;
+        letter-spacing: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .provider-actions {
+        flex-direction: column;
+    }
+
+    .code-input {
+        font-size: 20px;
+        letter-spacing: 6px;
+        padding: var(--mfa-spacing-md);
+    }
+}

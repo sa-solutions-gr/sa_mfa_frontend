@@ -1,0 +1,3 @@
+# MFA Frontend Constants
+# The security settings (code validity, attempts, rate limit, lock, verification page, log level) are extension
+# configuration since 12.0.0: Admin Tools > Settings > Extension Configuration > sa_mfa_frontend.

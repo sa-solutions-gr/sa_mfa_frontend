@@ -1,0 +1,11 @@
+# MFA Frontend Setup
+
+plugin.tx_samfafrontend {
+    view {
+        templateRootPaths.0 = EXT:sa_mfa_frontend/Resources/Private/Templates/
+        layoutRootPaths.0 = EXT:sa_mfa_frontend/Resources/Private/Layouts/
+    }
+}
+
+page.includeCSS.mfa_frontend = EXT:sa_mfa_frontend/Resources/Public/Css/mfa-frontend.css
+page.includeJSFooter.mfa_frontend = EXT:sa_mfa_frontend/Resources/Public/JavaScript/mfa-frontend.js

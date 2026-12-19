@@ -1,0 +1,35 @@
+{
+    "name": "sasolutions/sa-mfa-frontend",
+    "type": "typo3-cms-extension",
+    "description": "Multi-Factor Authentication for TYPO3 Frontend Users",
+    "license": "GPL-2.0-or-later",
+    "keywords": ["TYPO3", "extension", "MFA", "two-factor", "felogin", "email"],
+    "authors": [
+        {"name": "SA Solutions", "email": "support@sa-solutions.gr", "role": "Developer"}
+    ],
+    "homepage": "https://github.com/sa-solutions-gr/sa_mfa_frontend",
+    "support": {
+        "email": "support@sa-solutions.gr",
+        "issues": "https://github.com/sa-solutions-gr/sa_mfa_frontend/issues",
+        "source": "https://github.com/sa-solutions-gr/sa_mfa_frontend",
+        "docs": "https://docs.typo3.org/p/sasolutions/sa-mfa-frontend/main/en-us/"
+    },
+    "require": {
+        "php": "^8.2",
+        "typo3/cms-core": "^13.4",
+        "typo3/cms-frontend": "^13.4",
+        "typo3/cms-extbase": "^13.4",
+        "typo3/cms-fluid": "^13.4",
+        "typo3/cms-felogin": "^13.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "SASolutions\\SaMfaFrontend\\": "Classes/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "sa_mfa_frontend"
+        }
+    }
+}

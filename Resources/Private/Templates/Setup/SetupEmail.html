@@ -1,0 +1,88 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Main">
+    <div class="mfa-setup-container mfa-setup-form">
+        <h1><f:translate key="setup.email.title" extensionName="SaMfaFrontend" /></h1>
+
+        <f:flashMessages />
+
+        <div class="setup-intro">
+            <p><f:translate key="setup.email.intro" extensionName="SaMfaFrontend" /></p>
+        </div>
+
+        <f:if condition="{isActive}">
+            <div class="alert alert-info">
+                <strong><f:translate key="setup.email.currentlyActive" extensionName="SaMfaFrontend" /></strong>
+                <f:translate key="setup.email.enabledFor" extensionName="SaMfaFrontend" />
+                <strong>{currentEmail}</strong>
+            </div>
+        </f:if>
+
+        <div class="setup-form-container">
+            <f:form action="enableEmail" method="post" class="mfa-form">
+                <div class="form-group">
+                    <label for="email"><f:translate key="setup.email.emailLabel" extensionName="SaMfaFrontend" /></label>
+                    <f:form.textfield
+                        name="email"
+                        id="email"
+                        value="{f:if(condition: currentEmail, then: currentEmail, else: userEmail)}"
+                        placeholder="your.email@example.com"
+                        class="form-control"
+                        required="required"
+                    />
+                    <small class="form-text"><f:translate key="setup.email.emailHelp" extensionName="SaMfaFrontend" /></small>
+                </div>
+
+                <div class="info-box">
+                    <h3><f:translate key="setup.email.howItWorks" extensionName="SaMfaFrontend" /></h3>
+                    <ol>
+                        <li><f:translate key="setup.email.step1" extensionName="SaMfaFrontend" /></li>
+                        <li><f:translate key="setup.email.step2" extensionName="SaMfaFrontend" /></li>
+                        <li><f:translate key="setup.email.step3" extensionName="SaMfaFrontend" /></li>
+                        <li><f:translate key="setup.email.step4" extensionName="SaMfaFrontend" arguments="{0: mfaSettings.codeValidityMinutes}" /></li>
+                    </ol>
+                </div>
+
+                <div class="form-actions d-flex justify-content-end">
+                    <div class="d-flex gap-2">
+                        <f:if condition="{isActive}">
+                            <f:then>
+                                <f:form.submit class="btn btn-primary" value="{f:translate(key: 'setup.email.updateButton', extensionName: 'SaMfaFrontend')}" />
+                            </f:then>
+                            <f:else>
+                                <f:form.submit class="btn btn-primary" value="{f:translate(key: 'setup.email.enableButton', extensionName: 'SaMfaFrontend')}" />
+                            </f:else>
+                        </f:if>
+                        <f:link.action action="index" class="btn btn-secondary">
+                            <f:translate key="general.cancel" extensionName="SaMfaFrontend" />
+                        </f:link.action>
+                    </div>
+                </div>
+            </f:form>
+        </div>
+
+        <div class="security-notice">
+            <h3><f:translate key="security.title" extensionName="SaMfaFrontend" /></h3>
+            <ul>
+                <li><strong><f:translate key="security.codeValidity" extensionName="SaMfaFrontend" /></strong> <f:translate key="security.codeValidityDesc" extensionName="SaMfaFrontend" arguments="{0: mfaSettings.codeValidityMinutes}" /></li>
+                <li><strong><f:translate key="security.attemptLimit" extensionName="SaMfaFrontend" /></strong> <f:translate key="security.attemptLimitDesc" extensionName="SaMfaFrontend" arguments="{0: mfaSettings.maxAttempts}" /></li>
+                <li><strong><f:translate key="security.rateLimiting" extensionName="SaMfaFrontend" /></strong> <f:translate key="security.rateLimitingDesc" extensionName="SaMfaFrontend" arguments="{0: mfaSettings.rateLimitMaxCodes, 1: mfaSettings.rateLimitMinutes}" /></li>
+                <li><strong><f:translate key="security.accountLock" extensionName="SaMfaFrontend" /></strong> <f:translate key="security.accountLockDesc" extensionName="SaMfaFrontend" arguments="{0: mfaSettings.maxAttempts}" /></li>
+            </ul>
+        </div>
+
+        <f:if condition="{isActive}">
+            <div class="danger-zone">
+                <h3><f:translate key="dangerZone.title" extensionName="SaMfaFrontend" /></h3>
+                <p><f:translate key="dangerZone.warning" extensionName="SaMfaFrontend" /></p>
+                <f:form action="disableEmail" method="post" class="mfa-disable-form">
+                    <f:form.submit class="btn btn-danger" value="{f:translate(key: 'setup.email.disableButton', extensionName: 'SaMfaFrontend')}" />
+                </f:form>
+            </div>
+        </f:if>
+    </div>
+</f:section>
+
+</html>

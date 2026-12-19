@@ -1,0 +1,24 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  SASolutions\SaMfaFrontend\:
+    resource: '../Classes/*'
+
+  # Email Provider
+  SASolutions\SaMfaFrontend\Provider\EmailProvider:
+    public: true
+
+  # MFA Controller
+  SASolutions\SaMfaFrontend\Controller\MfaController:
+    public: true
+
+  # Request token for the login after a correct second factor (before felogin reads the token)
+  SASolutions\SaMfaFrontend\EventListener\ProvideRequestTokenForMfaLogin:
+    tags:
+      - name: event.listener
+        identifier: 'sa-mfa-frontend/provide-request-token'
+        event: TYPO3\CMS\Core\Authentication\Event\BeforeRequestTokenProcessedEvent
+        before: 'felogin-process-request-token'

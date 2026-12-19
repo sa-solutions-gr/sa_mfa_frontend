@@ -1,0 +1,89 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Main">
+    <div class="mfa-verification">
+        <f:flashMessages />
+
+        <f:if condition="{error}">
+            <f:then>
+                <div class="mfa-header">
+                    <h2><f:translate key="mfa.verify.required" extensionName="SaMfaFrontend" /></h2>
+                    <f:if condition="{error} == 'no_pending'">
+                        <div class="alert alert-info">
+                            <p><f:translate key="error.noPending" extensionName="SaMfaFrontend" /></p>
+                            <p><f:translate key="error.noPendingAction" extensionName="SaMfaFrontend" /></p>
+                        </div>
+                    </f:if>
+                    <f:if condition="{error} == 'expired'">
+                        <div class="alert alert-warning">
+                            <p><f:translate key="error.expired" extensionName="SaMfaFrontend" /></p>
+                            <p><f:translate key="error.expiredAction" extensionName="SaMfaFrontend" /></p>
+                        </div>
+                    </f:if>
+                    <f:if condition="{error} == 'locked'">
+                        <div class="alert alert-danger">
+                            <p><f:translate key="error.locked" extensionName="SaMfaFrontend" /></p>
+                            <f:if condition="{mfaSettings.lockDurationMinutes} == 0">
+                                <f:then><p><f:translate key="error.lockedManualAction" extensionName="SaMfaFrontend" /></p></f:then>
+                                <f:else><p><f:translate key="error.lockedAction" extensionName="SaMfaFrontend" /></p></f:else>
+                            </f:if>
+                        </div>
+                    </f:if>
+                    <div class="form-actions" style="margin-top: 1em;">
+                        <a href="/" class="btn btn-primary"><f:translate key="error.backToLogin" extensionName="SaMfaFrontend" /></a>
+                    </div>
+                </div>
+            </f:then>
+            <f:else>
+                <div class="mfa-header">
+                    <h2><f:translate key="mfa.verify.title" extensionName="SaMfaFrontend" /></h2>
+                    <p><f:translate key="mfa.verify.codeSent" extensionName="SaMfaFrontend" /></p>
+                </div>
+
+                <div class="mfa-form">
+                    <form method="post" class="verification-form">
+                        <input type="hidden" name="{tokenField}" value="{token}" />
+                        <div class="form-group">
+                            <label for="code"><f:translate key="mfa.verify.enterCode" extensionName="SaMfaFrontend" /></label>
+                            <input type="text" name="{codeField}" id="code" class="form-control code-input" placeholder="000000"
+                                   maxlength="6" required="required" autofocus="autofocus" inputmode="numeric" autocomplete="one-time-code" />
+                            <small class="form-text text-muted">
+                                <f:translate key="verifyEmail.codeHelp" extensionName="SaMfaFrontend" />
+                            </small>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary"><f:translate key="mfa.verify.submitButton" extensionName="SaMfaFrontend" /></button>
+                        </div>
+                    </form>
+
+                    <div class="mfa-help">
+                        <p><f:translate key="general.didntReceiveCode" extensionName="SaMfaFrontend" /></p>
+                        <f:form action="resendCode" method="post" class="mfa-resend-form">
+                            <f:form.hidden name="token" value="{token}" />
+                            <f:form.submit class="btn btn-link" value="{f:translate(key: 'general.resendCode', extensionName: 'SaMfaFrontend')}" />
+                        </f:form>
+                    </div>
+
+                    <div class="mfa-info">
+                        <p class="text-muted">
+                            <strong><f:translate key="security.notice" extensionName="SaMfaFrontend" /></strong><br />
+                            <f:translate key="verifyEmail.codeValidFor" extensionName="SaMfaFrontend" arguments="{0: mfaSettings.codeValidityMinutes}" /><br />
+                            <f:translate key="verifyEmail.attemptsAvailable" extensionName="SaMfaFrontend" arguments="{0: mfaSettings.maxAttempts}" /><br />
+                            <f:translate key="mfa.verify.accountLockWarning" extensionName="SaMfaFrontend" arguments="{0: mfaSettings.maxAttempts}" />
+                        </p>
+                    </div>
+
+                    <div class="mfa-back" style="margin-top: 1em;">
+                        <a href="/"><f:translate key="error.backToLogin" extensionName="SaMfaFrontend" /></a>
+                    </div>
+                </div>
+            </f:else>
+        </f:if>
+    </div>
+</f:section>
+
+</html>

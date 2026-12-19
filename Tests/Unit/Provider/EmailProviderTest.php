@@ -1,0 +1,148 @@
+<?php
+
+declare(strict_types=1);
+
+namespace SASolutions\SaMfaFrontend\Tests\Unit\Provider;
+
+use PHPUnit\Framework\Attributes\Test;
+use SASolutions\SaMfaFrontend\Configuration\LoginMfaSettings;
+use SASolutions\SaMfaFrontend\Provider\EmailProvider;
+use SASolutions\SaMfaFrontend\Repository\FeUserRepository;
+use SASolutions\SaMfaFrontend\Tests\Unit\InMemoryFeUserRepository;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
+
+/** Verification codes: stored only as HMAC, compared in constant time, limited attempts, lock, expiry. */
+final class EmailProviderTest extends UnitTestCase
+{
+    protected bool $resetSingletonInstances = true;
+    private InMemoryFeUserRepository $repository;
+    private EmailProvider $subject;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $GLOBALS['TYPO3_CONF_VARS']['SYS']['encryptionKey'] = str_repeat('k', 96);
+        $this->repository = new InMemoryFeUserRepository();
+        GeneralUtility::addInstance(FeUserRepository::class, $this->repository);
+        $this->subject = new EmailProvider();
+    }
+
+    private function pendingCode(string $code, int $expiresIn = 600): void
+    {
+        $this->repository->configs[42] = ['email' => [
+            'active' => true,
+            'codeHash' => EmailProvider::hashCode($code),
+            'expiresAt' => time() + $expiresIn,
+            'attempts' => 0,
+            'locked' => false,
+        ]];
+    }
+
+    #[Test]
+    public function theCodeIsStoredOnlyAsKeyedHash(): void
+    {
+        $hash = EmailProvider::hashCode('123456');
+        self::assertSame(64, strlen($hash));
+        self::assertNotSame(hash('sha256', '123456'), $hash);
+        $GLOBALS['TYPO3_CONF_VARS']['SYS']['encryptionKey'] = str_repeat('x', 96);
+        self::assertNotSame($hash, EmailProvider::hashCode('123456'), 'the hash depends on the encryption key of the installation');
+    }
+
+    #[Test]
+    public function theCorrectCodeIsAcceptedOnceAndThenRemoved(): void
+    {
+        $this->pendingCode('123456');
+        self::assertTrue($this->subject->verify(42, '123456')['success']);
+        self::assertArrayNotHasKey('codeHash', $this->repository->configs[42]['email']);
+        self::assertFalse($this->subject->verify(42, '123456')['success']);
+    }
+
+    #[Test]
+    public function aWrongCodeCountsAnAttempt(): void
+    {
+        $this->pendingCode('123456');
+        self::assertFalse($this->subject->verify(42, '654321')['success']);
+        self::assertSame(1, $this->repository->configs[42]['email']['attempts']);
+    }
+
+    #[Test]
+    public function aPlainTextCodeOfTheOldStorageIsNotAccepted(): void
+    {
+        $this->repository->configs[42] = ['email' => ['active' => true, 'code' => '123456', 'expiresAt' => time() + 600, 'attempts' => 0]];
+        self::assertFalse($this->subject->verify(42, '123456')['success']);
+    }
+
+    #[Test]
+    public function anExpiredCodeIsRefused(): void
+    {
+        $this->pendingCode('123456', -1);
+        self::assertFalse($this->subject->verify(42, '123456')['success']);
+    }
+
+    #[Test]
+    public function afterThreeWrongCodesTheAccountIsLockedAndTheCorrectCodeRefused(): void
+    {
+        $this->pendingCode('123456');
+        foreach (['000001', '000002', '000003'] as $wrong) {
+            self::assertFalse($this->subject->verify(42, $wrong)['success']);
+        }
+        $result = $this->subject->verify(42, '123456');
+        self::assertFalse($result['success']);
+        self::assertTrue($result['locked'] ?? false);
+        self::assertTrue($this->subject->isLocked(42));
+    }
+
+    #[Test]
+    public function theSetupCodeIsStoredOnlyAsKeyedHash(): void
+    {
+        $this->repository->configs[42] = ['setup_verification' => [
+            'codeHash' => EmailProvider::hashCode('111222'),
+            'expiresAt' => time() + 600,
+            'attempts' => 0,
+        ]];
+        self::assertFalse($this->subject->verifySetupCode(42, '222111')['success']);
+        self::assertTrue($this->subject->verifySetupCode(42, '111222')['success']);
+        self::assertArrayNotHasKey('setup_verification', $this->repository->configs[42]);
+    }
+
+    private function providerWith(array $settings): EmailProvider
+    {
+        GeneralUtility::addInstance(FeUserRepository::class, $this->repository);
+        return new EmailProvider(LoginMfaSettings::fromArray($settings));
+    }
+
+    #[Test]
+    public function theNumberOfAttemptsComesFromTheSettings(): void
+    {
+        $provider = $this->providerWith(['maxAttempts' => '5']);
+        $this->pendingCode('123456');
+        foreach (['000001', '000002', '000003', '000004'] as $wrong) {
+            $provider->verify(42, $wrong);
+        }
+        self::assertFalse($provider->isLocked(42), 'four wrong codes of five allowed');
+        self::assertTrue($provider->verify(42, '123456')['success']);
+    }
+
+    #[Test]
+    public function withLockDurationZeroOnlyAnAdministratorUnlocks(): void
+    {
+        $provider = $this->providerWith(['lockDurationMinutes' => '0']);
+        $this->repository->configs[42] = ['email' => ['active' => true, 'locked' => true, 'lockedAt' => time() - 86400, 'attempts' => 3,
+            'codeHash' => EmailProvider::hashCode('123456'), 'expiresAt' => time() + 600]];
+        self::assertTrue($provider->isLocked(42), 'still locked after a day');
+        $result = $provider->verify(42, '123456');
+        self::assertTrue($result['locked'] ?? false);
+        self::assertStringContainsString('administrator', $result['message']);
+    }
+
+    #[Test]
+    public function aTimedLockIsLiftedAfterItsDuration(): void
+    {
+        $provider = $this->providerWith(['lockDurationMinutes' => '15']);
+        $this->repository->configs[42] = ['email' => ['active' => true, 'locked' => true, 'lockedAt' => time() - 16 * 60, 'attempts' => 3]];
+        self::assertFalse($provider->isLocked(42));
+        $this->repository->configs[42]['email']['lockedAt'] = time() - 60;
+        self::assertTrue($provider->isLocked(42));
+    }
+}

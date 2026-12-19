@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="messages" date="2025-11-26T00:00:00Z" product-name="sa_mfa_frontend">
+        <header/>
+        <body>
+            <!-- ===== GENERAL ===== -->
+            <trans-unit id="general.cancel">
+                <source>Cancel</source>
+            </trans-unit>
+            <trans-unit id="general.enable">
+                <source>Enable</source>
+            </trans-unit>
+            <trans-unit id="general.configure">
+                <source>Configure</source>
+            </trans-unit>
+            <trans-unit id="general.active">
+                <source>Active</source>
+            </trans-unit>
+            <trans-unit id="general.notActive">
+                <source>Not Active</source>
+            </trans-unit>
+            <trans-unit id="general.resendCode">
+                <source>Resend Code</source>
+            </trans-unit>
+            <trans-unit id="general.didntReceiveCode">
+                <source>Didn't receive the code?</source>
+            </trans-unit>
+
+            <!-- ===== SETUP INDEX ===== -->
+            <trans-unit id="setup.index.intro">
+                <source>Multi-factor authentication (MFA) adds an extra layer of security to your account by requiring a verification code in addition to your password when logging in.</source>
+            </trans-unit>
+
+            <!-- ===== EMAIL PROVIDER ===== -->
+            <trans-unit id="provider.email.title">
+                <source>Email Authentication</source>
+            </trans-unit>
+            <trans-unit id="provider.email.description">
+                <source>Receive a 6-digit verification code via email when logging in.</source>
+            </trans-unit>
+            <trans-unit id="provider.email.configuredEmail">
+                <source>Configured email:</source>
+            </trans-unit>
+
+            <!-- ===== SETUP EMAIL ===== -->
+            <trans-unit id="setup.email.title">
+                <source>Email Authentication Setup</source>
+            </trans-unit>
+            <trans-unit id="setup.email.intro">
+                <source>Configure email-based multi-factor authentication for your account. You will receive a 6-digit verification code via email each time you log in.</source>
+            </trans-unit>
+            <trans-unit id="setup.email.currentlyActive">
+                <source>Currently Active:</source>
+            </trans-unit>
+            <trans-unit id="setup.email.enabledFor">
+                <source>Email MFA is currently enabled for</source>
+            </trans-unit>
+            <trans-unit id="setup.email.emailLabel">
+                <source>Email Address for MFA Codes:</source>
+            </trans-unit>
+            <trans-unit id="setup.email.emailHelp">
+                <source>Verification codes will be sent to this email address.</source>
+            </trans-unit>
+            <trans-unit id="setup.email.howItWorks">
+                <source>How it works:</source>
+            </trans-unit>
+            <trans-unit id="setup.email.step1">
+                <source>When you log in, enter your username and password as usual</source>
+            </trans-unit>
+            <trans-unit id="setup.email.step2">
+                <source>A 6-digit verification code will be sent to this email</source>
+            </trans-unit>
+            <trans-unit id="setup.email.step3">
+                <source>Enter the code on the verification page to complete login</source>
+            </trans-unit>
+            <trans-unit id="setup.email.step4">
+                <source>Codes expire after %1$d minutes for security</source>
+            </trans-unit>
+            <trans-unit id="setup.email.updateButton">
+                <source>Update Email</source>
+            </trans-unit>
+            <trans-unit id="setup.email.enableButton">
+                <source>Enable Email MFA</source>
+            </trans-unit>
+            <trans-unit id="setup.email.disableButton">
+                <source>Disable Email MFA</source>
+            </trans-unit>
+
+            <!-- ===== SECURITY INFO ===== -->
+            <trans-unit id="security.title">
+                <source>Security Information</source>
+            </trans-unit>
+            <trans-unit id="security.codeValidity">
+                <source>Code Validity:</source>
+            </trans-unit>
+            <trans-unit id="security.codeValidityDesc">
+                <source>Verification codes expire after %1$d minutes</source>
+            </trans-unit>
+            <trans-unit id="security.attemptLimit">
+                <source>Attempt Limit:</source>
+            </trans-unit>
+            <trans-unit id="security.attemptLimitDesc">
+                <source>You have %1$d attempts to enter the correct code</source>
+            </trans-unit>
+            <trans-unit id="security.rateLimiting">
+                <source>Rate Limiting:</source>
+            </trans-unit>
+            <trans-unit id="security.rateLimitingDesc">
+                <source>Maximum %1$d codes can be sent within %2$d minutes</source>
+            </trans-unit>
+            <trans-unit id="security.accountLock">
+                <source>Account Lock:</source>
+            </trans-unit>
+            <trans-unit id="security.accountLockDesc">
+                <source>After %1$d failed attempts, your account will be temporarily locked</source>
+            </trans-unit>
+            <trans-unit id="security.notice">
+                <source>Security Notice:</source>
+            </trans-unit>
+            <trans-unit id="security.checkSpam">
+                <source>Check your spam folder if you don't see the email</source>
+            </trans-unit>
+            <trans-unit id="security.checkEmail">
+                <source>Make sure you entered the correct email address</source>
+            </trans-unit>
+
+            <!-- ===== DANGER ZONE ===== -->
+            <trans-unit id="dangerZone.title">
+                <source>Danger Zone</source>
+            </trans-unit>
+            <trans-unit id="dangerZone.warning">
+                <source>Disabling MFA will reduce your account security.</source>
+            </trans-unit>
+
+            <!-- ===== VERIFY EMAIL (SETUP) ===== -->
+            <trans-unit id="verifyEmail.title">
+                <source>Verify Your Email</source>
+            </trans-unit>
+            <trans-unit id="verifyEmail.codeSentTo">
+                <source>We've sent a 6-digit verification code to:</source>
+            </trans-unit>
+            <trans-unit id="verifyEmail.enterCodeBelow">
+                <source>Please enter the code below to verify you can receive emails at this address.</source>
+            </trans-unit>
+            <trans-unit id="verifyEmail.codeLabel">
+                <source>Verification Code:</source>
+            </trans-unit>
+            <trans-unit id="verifyEmail.codeHelp">
+                <source>Enter the 6-digit code from your email</source>
+            </trans-unit>
+            <trans-unit id="verifyEmail.submitButton">
+                <source>Verify &amp; Enable MFA</source>
+            </trans-unit>
+            <trans-unit id="verifyEmail.importantInfo">
+                <source>Important Information:</source>
+            </trans-unit>
+            <trans-unit id="verifyEmail.codeValidFor">
+                <source>The code is valid for %1$d minutes</source>
+            </trans-unit>
+            <trans-unit id="verifyEmail.attemptsAvailable">
+                <source>You have %1$d attempts to enter the correct code</source>
+            </trans-unit>
+
+            <!-- ===== MFA VERIFICATION (LOGIN) ===== -->
+            <trans-unit id="mfa.verify.title">
+                <source>Multi-Factor Authentication</source>
+            </trans-unit>
+            <trans-unit id="mfa.verify.required">
+                <source>Verification Required</source>
+            </trans-unit>
+            <trans-unit id="mfa.verify.codeSent">
+                <source>A verification code has been sent to your email address.</source>
+            </trans-unit>
+            <trans-unit id="mfa.verify.enterCode">
+                <source>Enter Verification Code:</source>
+            </trans-unit>
+            <trans-unit id="mfa.verify.submitButton">
+                <source>Verify</source>
+            </trans-unit>
+            <trans-unit id="mfa.verify.accountLockWarning">
+                <source>Your account will be locked after %1$d failed attempts</source>
+            </trans-unit>
+
+            <!-- ===== ERROR MESSAGES ===== -->
+            <trans-unit id="error.noPending">
+                <source>No multi-factor authentication verification is pending.</source>
+            </trans-unit>
+            <trans-unit id="error.noPendingAction">
+                <source>Please log in to continue.</source>
+            </trans-unit>
+            <trans-unit id="error.expired">
+                <source>Your verification session has expired.</source>
+            </trans-unit>
+            <trans-unit id="error.expiredAction">
+                <source>Please log in again to receive a new code.</source>
+            </trans-unit>
+            <trans-unit id="error.backToLogin">
+                <source>Back to Login</source>
+            </trans-unit>
+            <trans-unit id="error.locked">
+                <source>Your account has been temporarily locked due to too many failed attempts.</source>
+            </trans-unit>
+            <trans-unit id="error.lockedManualAction">
+                <source>Please contact the administrator to unlock your account.</source>
+            </trans-unit>
+            <trans-unit id="error.lockedAction">
+                <source>Please wait a few minutes and try again.</source>
+            </trans-unit>
+
+            <!-- ===== FLASH MESSAGES ===== -->
+
+            <!-- ===== CONTROLLER MESSAGES (SetupController) ===== -->
+            <trans-unit id="controller.notLoggedIn.title">
+                <source>Not Logged In</source>
+            </trans-unit>
+            <trans-unit id="controller.notLoggedIn.manageMfa">
+                <source>You must be logged in to manage MFA settings.</source>
+            </trans-unit>
+            <trans-unit id="controller.notLoggedIn.configureMfa">
+                <source>You must be logged in to configure MFA.</source>
+            </trans-unit>
+            <trans-unit id="controller.notLoggedIn.enableMfa">
+                <source>You must be logged in to enable MFA.</source>
+            </trans-unit>
+            <trans-unit id="controller.notLoggedIn.verifyEmail">
+                <source>You must be logged in to verify email.</source>
+            </trans-unit>
+            <trans-unit id="controller.notLoggedIn.confirmMfa">
+                <source>You must be logged in to confirm MFA.</source>
+            </trans-unit>
+            <trans-unit id="controller.notLoggedIn.disableMfa">
+                <source>You must be logged in to disable MFA.</source>
+            </trans-unit>
+            <trans-unit id="controller.notLoggedIn.generic">
+                <source>You must be logged in.</source>
+            </trans-unit>
+            <trans-unit id="controller.invalidEmail.title">
+                <source>Invalid Email</source>
+            </trans-unit>
+            <trans-unit id="controller.invalidEmail.message">
+                <source>Please provide a valid email address.</source>
+            </trans-unit>
+            <trans-unit id="controller.verificationRequired.title">
+                <source>Verification Required</source>
+            </trans-unit>
+            <trans-unit id="controller.verificationRequired.message">
+                <source>Verification code sent to %s. Please check your email and enter the code below.</source>
+            </trans-unit>
+            <trans-unit id="controller.noVerificationPending.title">
+                <source>No Verification Pending</source>
+            </trans-unit>
+            <trans-unit id="controller.noVerificationPending.message">
+                <source>No email verification in progress. Please start setup again.</source>
+            </trans-unit>
+            <trans-unit id="controller.verificationFailed.title">
+                <source>Verification Failed</source>
+            </trans-unit>
+            <trans-unit id="controller.mfaEnabled.title">
+                <source>MFA Enabled</source>
+            </trans-unit>
+            <trans-unit id="controller.mfaEnabled.message">
+                <source>Email MFA has been successfully enabled! You will now receive verification codes when logging in.</source>
+            </trans-unit>
+            <trans-unit id="controller.mfaDisabled.title">
+                <source>MFA Disabled</source>
+            </trans-unit>
+            <trans-unit id="controller.mfaError.title">
+                <source>MFA Error</source>
+            </trans-unit>
+            <trans-unit id="controller.codeResent.title">
+                <source>Code Resent</source>
+            </trans-unit>
+            <trans-unit id="controller.codeResent.message">
+                <source>Verification code resent to %s</source>
+            </trans-unit>
+            <trans-unit id="controller.error.title">
+                <source>Error</source>
+            </trans-unit>
+
+            <!-- ===== CONTROLLER MESSAGES (MfaController) ===== -->
+            <trans-unit id="controller.mfa.newCodeSent">
+                <source>A new verification code has been sent</source>
+            </trans-unit>
+            <trans-unit id="controller.mfa.loginFailed">
+                <source>Login failed. Please try again.</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

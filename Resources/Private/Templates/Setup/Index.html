@@ -1,0 +1,62 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Main">
+    <div class="mfa-setup-container">
+        <f:flashMessages />
+        <div class="mfa-intro">
+            <p><f:translate key="setup.index.intro" extensionName="SaMfaFrontend" /></p>
+        </div>
+        <div class="mfa-providers">
+            <!-- Email MFA Provider -->
+            <div class="provider-card {f:if(condition: mfaStatus.email.active, then: 'active', else: 'inactive')}">
+                <div class="provider-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </div>
+                <div class="provider-info">
+                    <h3><f:translate key="provider.email.title" extensionName="SaMfaFrontend" /></h3>
+                    <p><f:translate key="provider.email.description" extensionName="SaMfaFrontend" /></p>
+
+                    <f:if condition="{mfaStatus.email.active}">
+                        <f:then>
+                            <div class="status-badge status-active">
+                                <span class="badge-dot"></span>
+                                <f:translate key="general.active" extensionName="SaMfaFrontend" />
+                            </div>
+                            <p class="configured-email">
+                                <f:translate key="provider.email.configuredEmail" extensionName="SaMfaFrontend" />
+                                <strong>{mfaStatus.email.email}</strong>
+                            </p>
+                        </f:then>
+                        <f:else>
+                            <div class="status-badge status-inactive">
+                                <span class="badge-dot"></span>
+                                <f:translate key="general.notActive" extensionName="SaMfaFrontend" />
+                            </div>
+                        </f:else>
+                    </f:if>
+                </div>
+                <div class="provider-actions">
+                    <f:if condition="{mfaStatus.email.active}">
+                        <f:then>
+                            <f:link.action action="setupEmail" class="btn btn-primary">
+                                <f:translate key="general.configure" extensionName="SaMfaFrontend" />
+                            </f:link.action>
+                        </f:then>
+                        <f:else>
+                            <f:link.action action="setupEmail" class="btn btn-primary">
+                                <f:translate key="general.enable" extensionName="SaMfaFrontend" />
+                            </f:link.action>
+                        </f:else>
+                    </f:if>
+                </div>
+            </div>
+        </div>
+    </div>
+</f:section>
+
+</html>

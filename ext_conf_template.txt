@@ -1,0 +1,26 @@
+# cat=basic/enable/010; type=boolean; label=Enforce MFA: users with active email MFA must enter a code after the password. Switch off only in an emergency - they then log in with the password only (a warning is logged at every such login)
+enabled = 1
+
+# cat=basic/security/020; type=int+; label=Code validity (minutes, 1-60)
+codeValidityMinutes = 10
+
+# cat=basic/security/030; type=int+; label=Wrong codes before the account is locked (1-10)
+maxAttempts = 3
+
+# cat=basic/security/040; type=int+; label=Rate limit window (minutes)
+rateLimitMinutes = 30
+
+# cat=basic/security/050; type=int+; label=Codes that may be sent within the rate limit window
+rateLimitMaxCodes = 5
+
+# cat=basic/security/060; type=int; label=Lock duration (minutes, 0 = unlocked by an administrator only)
+lockDurationMinutes = 15
+
+# cat=basic/security/070; type=int+; label=Validity of the verification step after the password (minutes, 1-60)
+challengeValidityMinutes = 10
+
+# cat=basic/pages/080; type=int; label=MFA verification page (uid; 0 = the page holding the MFA Verification plugin)
+verificationPageId = 0
+
+# cat=basic/log/090; type=options[debug,info,notice,warning,error]; label=Level of the MFA log (typo3temp/var/log/typo3_mfa_frontend_*.log)
+logLevel = info

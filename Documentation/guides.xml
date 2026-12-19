@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<guides xmlns="https://www.phpdoc.org/guides"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://www.phpdoc.org/guides vendor/phpdocumentor/guides-cli/resources/schema/guides.xsd"
+        input-format="md"
+        links-are-relative="true">
+    <extension class="\T3Docs\Typo3DocsTheme\DependencyInjection\Typo3DocsThemeExtension"
+               project-home="https://extensions.typo3.org/extension/sa_mfa_frontend"
+               project-contact="mailto:support@sa-solutions.gr"
+               project-repository="https://github.com/sa-solutions-gr/sa_mfa_frontend"
+               project-issues="https://github.com/sa-solutions-gr/sa_mfa_frontend/issues"
+               edit-on-github="sa-solutions-gr/sa_mfa_frontend"
+               edit-on-github-branch="main"
+               typo3-core-preferred="13.4"
+               interlink-shortcode="sasolutions/sa-mfa-frontend"/>
+    <project title="Frontend Email MFA by SA Solutions"
+             release="13.0.1"
+             version="13.0"
+             copyright="since 2025 by SA Solutions"/>
+</guides>
