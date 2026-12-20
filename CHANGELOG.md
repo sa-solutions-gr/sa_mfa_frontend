@@ -11,6 +11,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Added
+- **Test runner** — `Build/runTests.sh` runs the unit and functional tests in the TYPO3 core-testing Docker images
+  for every supported PHP version (TYPO3 version from the branch); not part of the Composer or TER package
+
+---
+
 ## [Roadmap] — planned, not yet implemented
 
 ### Planned

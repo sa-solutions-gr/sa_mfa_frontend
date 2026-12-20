@@ -123,6 +123,18 @@ WHERE uid = <USER_UID>;
 - EXT:felogin
 - Working email configuration (Admin Tools > Settings > Mail)
 
+## Running the tests
+
+Needs Docker only (TYPO3 core-testing images, SQLite):
+
+```bash
+Build/runTests.sh              # unit + functional tests, all supported PHP versions
+Build/runTests.sh -s unit      # unit tests only
+Build/runTests.sh -p 8.4       # one PHP version
+```
+
+The TYPO3 version (12 or 13) follows the checked-out branch; the test project is installed once in `.Build/`.
+
 ## License
 
 GPL-2.0-or-later
