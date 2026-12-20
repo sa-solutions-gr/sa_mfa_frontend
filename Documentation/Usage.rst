@@ -66,7 +66,7 @@ The numbers depend on the setting ``maxAttempts``.
 Locked account
 ==============
 
-When the account is locked, the page says that the account is temporarily locked.
+When the account is locked, the page says so and tells you what to do.
 
 .. figure:: /Images/frontend-locked.png
    :alt: The page for a locked account

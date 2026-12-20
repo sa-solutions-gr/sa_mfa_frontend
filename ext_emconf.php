@@ -1,8 +1,8 @@
 <?php
 
 $EM_CONF[$_EXTKEY] = [
-    'title' => 'SA MFA Frontend',
-    'description' => 'Multi-Factor Authentication for TYPO3 Frontend Users with Email verification',
+    'title' => 'Frontend Email MFA by SA Solutions',
+    'description' => 'Email-based multi-factor authentication (MFA) for TYPO3 frontend users: a 6-digit code by email after the felogin password',
     'category' => 'fe',
     'author' => 'SA Solutions',
     'author_email' => 'support@sa-solutions.gr',

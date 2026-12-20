@@ -53,7 +53,7 @@ defined('TYPO3') || die();
     // The challenge token is not part of the page cache identity (and needs no cHash)
     $GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters'][] = \SASolutions\SaMfaFrontend\Service\MfaChallengeService::TOKEN_PARAMETER;
 
-    // MFA audit log: typo3temp/var/log/typo3_mfa_frontend_<hash>.log, level from the extension setting logLevel
+    // MFA audit log: var/log/typo3_mfa_frontend_<hash>.log (classic mode typo3temp/var/log/), level from the extension setting logLevel
     $GLOBALS['TYPO3_CONF_VARS']['LOG']['SASolutions']['SaMfaFrontend']['writerConfiguration'] = [
         \SASolutions\SaMfaFrontend\Configuration\LoginMfaSettings::logLevelFromGlobals() => [
             \TYPO3\CMS\Core\Log\Writer\FileWriter::class => [

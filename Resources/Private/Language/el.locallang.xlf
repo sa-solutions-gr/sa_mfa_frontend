@@ -145,8 +145,8 @@
                 <target>Κλείδωμα Λογαριασμού:</target>
             </trans-unit>
             <trans-unit id="security.accountLockDesc">
-                <source>After %1$d failed attempts, your account will be temporarily locked</source>
-                <target>Μετά από %1$d αποτυχημένες προσπάθειες, ο λογαριασμός σας θα κλειδωθεί προσωρινά</target>
+                <source>After %1$d failed attempts, your account will be locked</source>
+                <target>Μετά από %1$d αποτυχημένες προσπάθειες, ο λογαριασμός σας θα κλειδωθεί</target>
             </trans-unit>
             <trans-unit id="security.notice">
                 <source>Security Notice:</source>
@@ -363,8 +363,8 @@
                 <target>Επιστροφή στη σύνδεση</target>
             </trans-unit>
             <trans-unit id="error.locked">
-                <source>Your account has been temporarily locked due to too many failed attempts.</source>
-                <target>Ο λογαριασμός σας κλειδώθηκε προσωρινά λόγω πολλών αποτυχημένων προσπαθειών.</target>
+                <source>Your account has been locked due to too many failed attempts.</source>
+                <target>Ο λογαριασμός σας κλειδώθηκε λόγω πολλών αποτυχημένων προσπαθειών.</target>
             </trans-unit>
             <trans-unit id="error.lockedAction">
                 <source>Please wait a few minutes and try again.</source>

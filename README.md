@@ -1,6 +1,9 @@
-# SA MFA Frontend
+# Frontend Email MFA by SA Solutions
 
 Email-based Multi-Factor Authentication for TYPO3 v13 frontend users.
+
+Full documentation (installation, configuration, usage, administration, security, troubleshooting):
+[Documentation/](Documentation/Index.rst), published on docs.typo3.org with the TER release.
 
 ## Features
 
@@ -43,7 +46,7 @@ configured values.
 
 ## Logging
 
-Channel `SASolutions.SaMfaFrontend` → `typo3temp/var/log/typo3_mfa_frontend_<hash>.log` (level `logLevel`). Entries never
+Channel `SASolutions.SaMfaFrontend` → `var/log/typo3_mfa_frontend_<hash>.log` (classic mode: `typo3temp/var/log/`) (level `logLevel`). Entries never
 contain codes or tokens.
 
 - **User uid** on every event of a known user (all except a code posted with an invalid or expired verification step)

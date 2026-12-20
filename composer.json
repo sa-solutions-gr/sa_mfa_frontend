@@ -1,7 +1,7 @@
 {
     "name": "sasolutions/sa-mfa-frontend",
     "type": "typo3-cms-extension",
-    "description": "Multi-Factor Authentication for TYPO3 Frontend Users",
+    "description": "Email-based multi-factor authentication (MFA) for TYPO3 frontend users: a 6-digit code by email after the felogin password",
     "license": "GPL-2.0-or-later",
     "keywords": ["TYPO3", "extension", "MFA", "two-factor", "felogin", "email"],
     "authors": [

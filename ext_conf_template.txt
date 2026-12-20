@@ -1,4 +1,4 @@
-# cat=basic/enable/010; type=boolean; label=Enforce MFA: users with active email MFA must enter a code after the password. Switch off only in an emergency - they then log in with the password only (a warning is logged at every such login)
+# cat=basic/enable/010; type=boolean; label=Enforce MFA: Users with active email MFA must enter a code after the password. Switch off only in an emergency - they then log in with the password only (a warning is logged at every such login)
 enabled = 1
 
 # cat=basic/security/020; type=int+; label=Code validity (minutes, 1-60)
@@ -22,5 +22,5 @@ challengeValidityMinutes = 10
 # cat=basic/pages/080; type=int; label=MFA verification page (uid, 0 = the page holding the MFA Verification plugin)
 verificationPageId = 0
 
-# cat=basic/log/090; type=options[debug,info,notice,warning,error]; label=Level of the MFA log (typo3temp/var/log/typo3_mfa_frontend_*.log)
+# cat=basic/log/090; type=options[debug,info,notice,warning,error]; label=Level of the MFA log (file typo3_mfa_frontend_*.log in var/log, classic mode typo3temp/var/log)
 logLevel = info
