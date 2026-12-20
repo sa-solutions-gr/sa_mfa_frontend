@@ -1,0 +1,5 @@
+..  This file is included by every page of the documentation.
+..  Only the text roles that are used in this documentation are defined.
+
+.. role:: bash(code)
+   :language: bash

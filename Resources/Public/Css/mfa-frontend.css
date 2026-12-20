@@ -586,6 +586,8 @@
 
 .typo3-messages {
     margin-bottom: var(--mfa-spacing-lg);
+    padding-left: 0;
+    list-style: none;
 }
 
 /* ==========================================================================

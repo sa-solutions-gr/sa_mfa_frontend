@@ -40,7 +40,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **User uid on failed challenges** — the error entries of the login and code steps carry the user uid when it is already known
 
 ### Changed
-- **Message after a wrong code** — "1 attempt remaining" in the singular; with no attempts left the page says so and asks for a new code (login: one more try locks the account) instead of "0 attempts remaining"
+- **Immediate lock** — the last allowed wrong code (`maxAttempts`) locks the account at once; before, the page said "0 attempts remaining" and only the next try locked it. Texts of the pages ("locked after 3 failed attempts") are now exact
+- **Message after a wrong code** — "1 attempt remaining" in the singular; on the setup page, with no attempts left, the page asks for a new code instead of "0 attempts remaining"
+- **Flash messages** — shown without list bullets
+- **Setting label** — the label of `verificationPageId` was cut at the semicolon in the extension configuration
 - **Logging documentation** — the README lists which events carry the user uid and the client IP, the reverse proxy setting, and the operator's duties for the log as personal data (rotation, access, privacy notice)
 - **Package metadata** — title "Frontend Email MFA by SA Solutions", description, author e-mail and company, state beta, PHP 8.2–8.4; Composer keywords, authors, homepage and support links
 - **Installation guide** — describes the TYPO3 13 TypoScript module (Site Management > TypoScript > Include TypoScript sets); obsolete step removed; the unlock example is marked as MySQL / MariaDB

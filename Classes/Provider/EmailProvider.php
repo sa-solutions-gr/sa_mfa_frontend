@@ -183,24 +183,10 @@ class EmailProvider
             return ['success' => false, 'message' => 'Verification code has expired. Please request a new one.'];
         }
 
-        // Check attempts
+        // Attempts used up before (e.g. maxAttempts lowered): lock
         $attempts = $config['email']['attempts'] ?? 0;
         if ($attempts >= $this->settings->maxAttempts()) {
-            // Lock the account
-            $config['email']['locked'] = true;
-            $config['email']['lockedAt'] = time();
-            $this->saveUserConfig($userId, $config);
-            $lockMinutes = $this->settings->lockDurationMinutes();
-            $this->logger->warning('Account locked after too many failed attempts', ['userId' => $userId, 'attempts' => $attempts, 'lockMinutes' => $lockMinutes, 'ip' => $this->clientIp()]);
-
-            return [
-                'success' => false,
-                'message' => $lockMinutes === 0
-                    ? 'Too many failed attempts. The account is locked, please contact the administrator.'
-                    : "Too many failed attempts. Account locked for $lockMinutes minutes.",
-                'locked' => true,
-                'remainingMinutes' => $lockMinutes,
-            ];
+            return $this->lockAccount($userId, $config, $attempts);
         }
 
         // Verify code
@@ -217,16 +203,40 @@ class EmailProvider
             return ['success' => true, 'message' => 'Verification successful'];
         }
 
-        // Incorrect code
+        // Incorrect code: the last allowed wrong code locks the account at once
         $config['email']['attempts'] = $attempts + 1;
-        $this->saveUserConfig($userId, $config);
         $this->logger->info('Incorrect verification code', ['userId' => $userId, 'attempts' => $config['email']['attempts'], 'ip' => $this->clientIp()]);
+        if ($config['email']['attempts'] >= $this->settings->maxAttempts()) {
+            return $this->lockAccount($userId, $config, $config['email']['attempts']);
+        }
+        $this->saveUserConfig($userId, $config);
 
         $remainingAttempts = $this->settings->maxAttempts() - $config['email']['attempts'];
 
         return [
             'success' => false,
-            'message' => $this->incorrectCodeMessage($remainingAttempts, 'Please request a new code. One more try locks the account.')
+            'message' => $this->incorrectCodeMessage($remainingAttempts, 'Please request a new code.')
+        ];
+    }
+
+    /**
+     * Locks the account after too many wrong codes
+     */
+    private function lockAccount(int $userId, array $config, int $attempts): array
+    {
+        $config['email']['locked'] = true;
+        $config['email']['lockedAt'] = time();
+        $this->saveUserConfig($userId, $config);
+        $lockMinutes = $this->settings->lockDurationMinutes();
+        $this->logger->warning('Account locked after too many failed attempts', ['userId' => $userId, 'attempts' => $attempts, 'lockMinutes' => $lockMinutes, 'ip' => $this->clientIp()]);
+
+        return [
+            'success' => false,
+            'message' => $lockMinutes === 0
+                ? 'Too many failed attempts. The account is locked, please contact the administrator.'
+                : "Too many failed attempts. Account locked for $lockMinutes minutes.",
+            'locked' => true,
+            'remainingMinutes' => $lockMinutes,
         ];
     }
 

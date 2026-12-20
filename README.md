@@ -30,7 +30,7 @@ before TypoScript, so these are not TypoScript constants).
 |---------|---------|-------------|
 | `enabled` | 1 | Enforce MFA. Switch off only in an emergency: users with MFA then log in with the password only, and every such login is logged as a warning |
 | `codeValidityMinutes` | 10 | Validity of an emailed code (1–60) |
-| `maxAttempts` | 3 | Wrong codes before the account is locked (1–10) |
+| `maxAttempts` | 3 | Number of wrong codes that locks the account (1–10) |
 | `rateLimitMinutes` | 30 | Rate limit window |
 | `rateLimitMaxCodes` | 5 | Codes that may be sent within the window |
 | `lockDurationMinutes` | 15 | Lock duration; 0 = unlocked by an administrator only |

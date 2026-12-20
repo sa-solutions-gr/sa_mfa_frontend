@@ -88,6 +88,7 @@ final class EmailProviderTest extends UnitTestCase
         foreach (['000001', '000002', '000003'] as $wrong) {
             self::assertFalse($this->subject->verify(42, $wrong)['success']);
         }
+        self::assertTrue($this->subject->isLocked(42), 'locked right after the third wrong code');
         $result = $this->subject->verify(42, '123456');
         self::assertFalse($result['success']);
         self::assertTrue($result['locked'] ?? false);
@@ -185,6 +186,8 @@ final class EmailProviderTest extends UnitTestCase
         $this->pendingCode('123456');
         self::assertSame('Incorrect code. 2 attempts remaining.', $this->subject->verify(42, '000001')['message']);
         self::assertSame('Incorrect code. 1 attempt remaining.', $this->subject->verify(42, '000002')['message']);
-        self::assertSame('Incorrect code. No attempts left. Please request a new code. One more try locks the account.', $this->subject->verify(42, '000003')['message']);
+        $third = $this->subject->verify(42, '000003');
+        self::assertTrue($third['locked'] ?? false, 'the third wrong code locks the account at once');
+        self::assertTrue($this->subject->isLocked(42));
     }
 }
