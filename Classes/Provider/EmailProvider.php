@@ -70,7 +70,7 @@ class EmailProvider
 
         // Check rate limiting
         if ($this->isRateLimited($userId)) {
-            $this->logger->warning('Verification code not sent: rate limit reached', ['userId' => $userId]);
+            $this->logger->warning('Verification code not sent: rate limit reached', ['userId' => $userId, 'ip' => $this->clientIp()]);
             return [
                 'success' => false,
                 'message' => 'Too many verification codes requested. Please try again later.'
@@ -87,7 +87,7 @@ class EmailProvider
                 $this->logger->info('Account auto-unlocked', ['userId' => $userId]);
             } else {
                 $remainingMinutes = $this->getLockRemainingMinutes($config);
-                $this->logger->info('Verification code not sent: account locked', ['userId' => $userId]);
+                $this->logger->info('Verification code not sent: account locked', ['userId' => $userId, 'ip' => $this->clientIp()]);
                 return [
                     'success' => false,
                     'message' => $this->lockedMessage($remainingMinutes),
@@ -125,14 +125,14 @@ class EmailProvider
         // Send email
         try {
             $this->sendCodeEmail($userEmail, $code);
-            $this->logger->info('Verification code sent', ['userId' => $userId]);
+            $this->logger->info('Verification code sent', ['userId' => $userId, 'ip' => $this->clientIp()]);
 
             return [
                 'success' => true,
                 'message' => 'Verification code sent to your email'
             ];
         } catch (Exception $e) {
-            $this->logger->error('Failed to send verification code', ['userId' => $userId, 'error' => $e->getMessage()]);
+            $this->logSendFailure('Failed to send verification code', $userId, $e);
 
             return [
                 'success' => false,
@@ -168,7 +168,7 @@ class EmailProvider
                 $this->logger->info('Account auto-unlocked', ['userId' => $userId]);
             } else {
                 $remainingMinutes = $this->getLockRemainingMinutes($config);
-                $this->logger->info('Code refused: account locked', ['userId' => $userId]);
+                $this->logger->info('Code refused: account locked', ['userId' => $userId, 'ip' => $this->clientIp()]);
                 return [
                     'success' => false,
                     'message' => $this->lockedMessage($remainingMinutes),
@@ -191,7 +191,7 @@ class EmailProvider
             $config['email']['lockedAt'] = time();
             $this->saveUserConfig($userId, $config);
             $lockMinutes = $this->settings->lockDurationMinutes();
-            $this->logger->warning('Account locked after too many failed attempts', ['userId' => $userId, 'attempts' => $attempts, 'lockMinutes' => $lockMinutes]);
+            $this->logger->warning('Account locked after too many failed attempts', ['userId' => $userId, 'attempts' => $attempts, 'lockMinutes' => $lockMinutes, 'ip' => $this->clientIp()]);
 
             return [
                 'success' => false,
@@ -220,13 +220,13 @@ class EmailProvider
         // Incorrect code
         $config['email']['attempts'] = $attempts + 1;
         $this->saveUserConfig($userId, $config);
-        $this->logger->info('Incorrect verification code', ['userId' => $userId, 'attempts' => $config['email']['attempts']]);
+        $this->logger->info('Incorrect verification code', ['userId' => $userId, 'attempts' => $config['email']['attempts'], 'ip' => $this->clientIp()]);
 
         $remainingAttempts = $this->settings->maxAttempts() - $config['email']['attempts'];
 
         return [
             'success' => false,
-            'message' => "Incorrect code. $remainingAttempts attempts remaining."
+            'message' => $this->incorrectCodeMessage($remainingAttempts, 'Please request a new code. One more try locks the account.')
         ];
     }
 
@@ -254,7 +254,7 @@ class EmailProvider
         ];
 
         $this->saveUserConfig($userId, $config);
-        $this->logger->info('Email MFA enabled', ['userId' => $userId]);
+        $this->logger->info('Email MFA enabled', ['userId' => $userId, 'ip' => $this->clientIp()]);
 
         return ['success' => true, 'message' => 'Email MFA enabled successfully'];
     }
@@ -271,7 +271,7 @@ class EmailProvider
         $config = $this->feuserRepository->getUserConfig($userId);
         $config['email']['active'] = false;
         $this->saveUserConfig($userId, $config);
-        $this->logger->info('Email MFA disabled', ['userId' => $userId]);
+        $this->logger->info('Email MFA disabled', ['userId' => $userId, 'ip' => $this->clientIp()]);
 
         return ['success' => true, 'message' => 'Email MFA disabled'];
     }
@@ -318,14 +318,14 @@ class EmailProvider
         // Send email
         try {
             $this->sendCodeEmail($email, $code);
-            $this->logger->info('Setup verification code sent', ['userId' => $userId]);
+            $this->logger->info('Setup verification code sent', ['userId' => $userId, 'ip' => $this->clientIp()]);
 
             return [
                 'success' => true,
                 'message' => 'Verification code sent to your email'
             ];
         } catch (Exception $e) {
-            $this->logger->error('Failed to send setup verification code', ['userId' => $userId, 'error' => $e->getMessage()]);
+            $this->logSendFailure('Failed to send setup verification code', $userId, $e);
 
             return [
                 'success' => false,
@@ -372,7 +372,7 @@ class EmailProvider
             // Success - clean up setup verification data
             unset($config['setup_verification']);
             $this->saveUserConfig($userId, $config);
-            $this->logger->info('Setup verification successful', ['userId' => $userId]);
+            $this->logger->info('Setup verification successful', ['userId' => $userId, 'ip' => $this->clientIp()]);
 
             return ['success' => true, 'message' => 'Email verified successfully'];
         }
@@ -380,14 +380,43 @@ class EmailProvider
         // Incorrect code - increment attempts
         $config['setup_verification']['attempts']++;
         $this->saveUserConfig($userId, $config);
-        $this->logger->info('Setup verification failed', ['userId' => $userId, 'attempts' => $config['setup_verification']['attempts']]);
+        $this->logger->info('Setup verification failed', ['userId' => $userId, 'attempts' => $config['setup_verification']['attempts'], 'ip' => $this->clientIp()]);
 
         $remainingAttempts = $this->settings->maxAttempts() - $config['setup_verification']['attempts'];
 
         return [
             'success' => false,
-            'message' => "Incorrect code. $remainingAttempts attempts remaining."
+            'message' => $this->incorrectCodeMessage($remainingAttempts, 'Please request a new code.')
         ];
+    }
+
+    /**
+     * Text after a wrong code: attempts left, or what to do when none is left
+     */
+    private function incorrectCodeMessage(int $remainingAttempts, string $whenNoneLeft): string
+    {
+        return match (true) {
+            $remainingAttempts > 1 => "Incorrect code. $remainingAttempts attempts remaining.",
+            $remainingAttempts === 1 => 'Incorrect code. 1 attempt remaining.',
+            default => 'Incorrect code. No attempts left. ' . $whenNoneLeft,
+        };
+    }
+
+    /**
+     * Client IP of the current request for the audit log (honours [SYS][reverseProxyIP]); empty on the CLI
+     */
+    private function clientIp(): string
+    {
+        return (string)GeneralUtility::getIndpEnv('REMOTE_ADDR');
+    }
+
+    /**
+     * Mail transport failure: the exception message may quote the recipient address, so it is logged only at debug level
+     */
+    private function logSendFailure(string $message, int $userId, \Throwable $e): void
+    {
+        $this->logger->error($message, ['userId' => $userId, 'exception' => $e::class, 'code' => $e->getCode()]);
+        $this->logger->debug($message . ': details', ['userId' => $userId, 'error' => $e->getMessage()]);
     }
 
     /**

@@ -43,10 +43,43 @@ configured values.
 
 ## Logging
 
-Channel `SASolutions.SaMfaFrontend` → `typo3temp/var/log/typo3_mfa_frontend_<hash>.log` (level `logLevel`). Entries carry the
-user uid and the client IP, never codes or tokens: password accepted / challenge issued, code sent / not sent (rate limit,
-lock), code refused / accepted, account locked / unlocked, authenticated with the second factor, login without the second
-factor refused, MFA not enforced (`enabled` = 0), MFA enabled / disabled by the user.
+Channel `SASolutions.SaMfaFrontend` → `typo3temp/var/log/typo3_mfa_frontend_<hash>.log` (level `logLevel`). Entries never
+contain codes or tokens.
+
+- **User uid** on every event of a known user (all except a code posted with an invalid or expired verification step)
+- **Client IP** on every event caused by a request: password accepted / challenge issued, code sent / not sent (rate
+  limit, lock), code refused / accepted, account locked, authenticated with the second factor, second factor of another
+  user, login without the second factor refused, MFA not enforced (`enabled` = 0), MFA enabled / disabled by the user,
+  setup code sent / verified / refused
+- **Without IP**: automatic unlock after the lock duration, code expired, code verified inside the provider (the same
+  request is logged with the IP as "code accepted"), mail transport failures
+- **Errors**: exception class and code at level `error`; the exception message, which may contain a mail address or other
+  personal data, only at level `debug`
+
+Behind a reverse proxy set `[SYS][reverseProxyIP]` (and `reverseProxyHeaderMultiValue`), otherwise the proxy address is
+logged instead of the client IP.
+
+### Personal data
+
+The log holds the frontend user uid and the client IP, both personal data under the GDPR. The purpose is account security
+(detection and investigation of attacks on the login); the usual legal basis is legitimate interest (Art. 6(1)(f), recital
+49), or a legal obligation where the site has one (e.g. regulated systems). The site operator should:
+
+- **Limit storage** — TYPO3 does not rotate log files. Rotate and delete them, e.g. with logrotate:
+  ```
+  /var/www/html/var/log/typo3_mfa_frontend_*.log {
+      weekly
+      rotate 13
+      compress
+      missingok
+      notifempty
+  }
+  ```
+  (Composer mode: `var/log/`; classic mode: `typo3temp/var/log/`. Choose the period your policy requires.)
+- **Restrict access** — in classic mode `typo3temp/var/log/` lies in the web root: make sure the web server denies it
+  (TYPO3 ships the rule for Apache, add it for nginx) and that only administrators can read the files.
+- **Inform users** — mention the log in the privacy notice: what is logged (user uid, client IP, event, time), purpose
+  (account security), legal basis, retention period and who can read it.
 
 ## How It Works
 

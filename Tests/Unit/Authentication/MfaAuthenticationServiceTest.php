@@ -33,7 +33,7 @@ final class MfaAuthenticationServiceTest extends UnitTestCase
         $service = new MfaAuthenticationService();
         $this->logger = new RecordingLogger();
         $service->setLogger($this->logger);
-        $service->authInfo = ['request' => $request];
+        $service->authInfo = ['request' => $request, 'REMOTE_ADDR' => '203.0.113.7'];
         return $service;
     }
 
@@ -100,5 +100,11 @@ final class MfaAuthenticationServiceTest extends UnitTestCase
         self::assertSame(100, $this->service(null)->authUser(['uid' => 7, 'tx_samfafrontend_config' => self::MFA_ACTIVE]));
         self::assertCount(1, $this->logger->messages('warning'));
         self::assertStringContainsString('not enforced', $this->logger->messages('warning')[0]);
+    }
+    #[Test]
+    public function theSecondFactorOfAnotherUserIsLoggedWithTheClientIp(): void
+    {
+        $this->service(7)->authUser(['uid' => 8, 'tx_samfafrontend_config' => self::MFA_ACTIVE]);
+        self::assertSame([['error', 'Second factor of another user, login refused', ['userId' => 8, 'verifiedUserId' => 7, 'ip' => '203.0.113.7']]], $this->logger->records);
     }
 }

@@ -23,7 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **German translation**
 - **Resend cooldown** — a short waiting time between two code emails, in addition to the rate limit
 - **Audit log in the database** — own table with a retention setting (0 = keep forever), cleaned by the core task "Table garbage collection"
-- **Client IP on every audit event** — today only the login, challenge and authentication events carry the IP
+- **IP anonymisation setting** — extension setting to log the client IP in full, anonymised (/24 IPv4, /64 IPv6) or not at all
 - **Address removal on disable** — the MFA email address is deleted when the user switches the second factor off
 - **Content Security Policy** — inline styles of the page templates moved to the stylesheet
 - **Constructor injection** — services injected instead of created with `makeInstance()` where the core allows it
@@ -32,9 +32,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
-## [13.0.1] — 2026-12-19
+## [13.0.1] — 2026-12-20
+
+### Security
+- **Client IP on the security events of the provider** — rate limit, refused while locked, account locked, wrong code, setup code sent / verified / refused, code sent, MFA enabled / disabled, and the second factor of another user now carry the client IP (before: only the login, challenge and authentication events)
+- **No personal data in error entries** — unexpected failures and mail transport failures log the exception class and code at level `error`; the exception message (it may quote the recipient address or SQL parameters) only at level `debug`
+- **User uid on failed challenges** — the error entries of the login and code steps carry the user uid when it is already known
 
 ### Changed
+- **Message after a wrong code** — "1 attempt remaining" in the singular; with no attempts left the page says so and asks for a new code (login: one more try locks the account) instead of "0 attempts remaining"
+- **Logging documentation** — the README lists which events carry the user uid and the client IP, the reverse proxy setting, and the operator's duties for the log as personal data (rotation, access, privacy notice)
 - **Package metadata** — title "Frontend Email MFA by SA Solutions", description, author e-mail and company, state beta, PHP 8.2–8.4; Composer keywords, authors, homepage and support links
 - **Installation guide** — describes the TYPO3 13 TypoScript module (Site Management > TypoScript > Include TypoScript sets); obsolete step removed; the unlock example is marked as MySQL / MariaDB
 - **Repository files** — licence text (GPL-2.0-or-later), security policy (private reports to support@sa-solutions.gr, confirmation within 3 working days), Git attributes (LF line endings, tests excluded from the Composer package) and ignore rules
@@ -78,7 +85,7 @@ Port of 12.0.0 (same security fixes, flow, extension configuration and audit log
   `rateLimitMinutes`, `rateLimitMaxCodes`, `lockDurationMinutes` (0 = unlocked by an administrator only),
   `challengeValidityMinutes`, `verificationPageId`, `logLevel` — read everywhere, also by the login middleware; out-of-range
   values clamped
-- **Audit log** of every security event with user uid and client IP (no codes, no tokens) at the configured level
+- **Audit log** of every security event (no codes, no tokens) at the configured level: user uid, and the client IP on the login, challenge and authentication events
 - Page texts show the configured values (validity, attempts, rate limit); Greek labels completed (5 were missing)
 
 ### Changed

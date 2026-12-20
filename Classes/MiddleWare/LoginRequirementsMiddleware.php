@@ -34,7 +34,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  *    marked with the request attribute VERIFIED_USER, which only MfaAuthenticationService accepts. Every other
  *    login of a user with active MFA is refused by MfaAuthenticationService.
  * Extension setting "enabled" = 0 switches both steps off (MfaAuthenticationService then logs every such login).
- * Audit: channel SASolutions.SaMfaFrontend (typo3_mfa_frontend_*.log), user uid + client IP, never codes or tokens.
+ * Audit: channel SASolutions.SaMfaFrontend (typo3_mfa_frontend_*.log), user uid and client IP, never codes or tokens.
  */
 final class LoginRequirementsMiddleware implements MiddlewareInterface, LoggerAwareInterface
 {
@@ -75,22 +75,23 @@ final class LoginRequirementsMiddleware implements MiddlewareInterface, LoggerAw
         $storagePids = ($GLOBALS['TYPO3_CONF_VARS']['FE']['checkFeUserPid'] ?? true)
             ? GeneralUtility::intExplode(',', (string)($requestToken->params['pid'] ?? ''), true)
             : [];
+        $userId = null;
         try {
             $user = GeneralUtility::makeInstance(FeUserRepository::class)->getFeUsersByName((string)$body['user'], $storagePids);
             if (!is_array($user) || !FeUserRepository::isMfaActive($user) || !$this->isPasswordValid((string)$body['pass'], (string)$user['password'])) {
                 return null;
             }
+            $userId = (int)$user['uid'];
             $verificationUri = $this->verificationUri($request);
             if ($verificationUri === null) {
-                $this->logger?->error('MFA verification page not found, login refused', ['userId' => (int)$user['uid'], 'ip' => $this->clientIp($request)]);
+                $this->logger?->error('MFA verification page not found, login refused', ['userId' => $userId, 'ip' => $this->clientIp($request)]);
                 return null;
             }
-            $userId = (int)$user['uid'];
             $result = GeneralUtility::makeInstance(EmailProvider::class)->initiate($userId);
             $token = GeneralUtility::makeInstance(MfaChallengeService::class)
                 ->issue($userId, ($result['success'] ?? false) ? '' : (string)($result['message'] ?? ''));
         } catch (\Throwable $e) {
-            $this->logger?->error('MFA challenge failed, login refused', ['exception' => $e->getMessage(), 'ip' => $this->clientIp($request)]);
+            $this->logFailure('MFA challenge failed, login refused', $userId, $e, $request);
             return null;
         }
         if ($requestToken->getSigningSecretIdentifier() !== null) {
@@ -106,6 +107,7 @@ final class LoginRequirementsMiddleware implements MiddlewareInterface, LoggerAw
      */
     private function verifyCode(ServerRequestInterface $request, array $body): ServerRequestInterface
     {
+        $userId = null;
         try {
             $challenges = GeneralUtility::makeInstance(MfaChallengeService::class);
             $userId = $challenges->resolve((string)$body[self::FIELD_TOKEN]);
@@ -122,7 +124,7 @@ final class LoginRequirementsMiddleware implements MiddlewareInterface, LoggerAw
             $user = GeneralUtility::makeInstance(FeUserRepository::class)->getFeUser($userId);
             $challenges->clear($userId);
         } catch (\Throwable $e) {
-            $this->logger?->error('MFA code verification failed', ['exception' => $e->getMessage(), 'ip' => $this->clientIp($request)]);
+            $this->logFailure('MFA code verification failed', $userId, $e, $request);
             return $request->withAttribute(self::RESULT, ['success' => false, 'error' => 'expired']);
         }
         if (!is_array($user)) {
@@ -146,6 +148,20 @@ final class LoginRequirementsMiddleware implements MiddlewareInterface, LoggerAw
         } catch (\Throwable) {
             return false;
         }
+    }
+
+    /**
+     * Unexpected failure: exception class and code at error level; the message (it may hold personal data, e.g. a mail
+     * address or SQL parameters) only at debug level
+     */
+    private function logFailure(string $message, ?int $userId, \Throwable $e, ServerRequestInterface $request): void
+    {
+        $context = ['exception' => $e::class, 'code' => $e->getCode(), 'ip' => $this->clientIp($request)];
+        if ($userId !== null) {
+            $context = ['userId' => $userId] + $context;
+        }
+        $this->logger?->error($message, $context);
+        $this->logger?->debug($message . ': details', ['userId' => $userId, 'error' => $e->getMessage()]);
     }
 
     private function clientIp(ServerRequestInterface $request): string

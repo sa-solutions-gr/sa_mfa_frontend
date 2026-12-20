@@ -9,6 +9,7 @@ use SASolutions\SaMfaFrontend\Configuration\LoginMfaSettings;
 use SASolutions\SaMfaFrontend\Provider\EmailProvider;
 use SASolutions\SaMfaFrontend\Repository\FeUserRepository;
 use SASolutions\SaMfaFrontend\Tests\Unit\InMemoryFeUserRepository;
+use SASolutions\SaMfaFrontend\Tests\Unit\RecordingLogger;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
@@ -144,5 +145,46 @@ final class EmailProviderTest extends UnitTestCase
         self::assertFalse($provider->isLocked(42));
         $this->repository->configs[42]['email']['lockedAt'] = time() - 60;
         self::assertTrue($provider->isLocked(42));
+    }
+    private function recordLog(EmailProvider $provider): RecordingLogger
+    {
+        $logger = new RecordingLogger();
+        (new \ReflectionProperty(EmailProvider::class, 'logger'))->setValue($provider, $logger);
+        return $logger;
+    }
+
+    #[Test]
+    public function securityEventsCarryTheClientIp(): void
+    {
+        $_SERVER['REMOTE_ADDR'] = '203.0.113.7';
+        $logger = $this->recordLog($this->subject);
+        $this->pendingCode('123456');
+        $this->subject->verify(42, '654321');
+        $this->subject->disable(42);
+        self::assertSame(['Incorrect verification code', 'Email MFA disabled'], $logger->messages('info'));
+        foreach ($logger->records as [, , $context]) {
+            self::assertSame(42, $context['userId']);
+            self::assertSame('203.0.113.7', $context['ip']);
+        }
+        unset($_SERVER['REMOTE_ADDR']);
+    }
+
+    #[Test]
+    public function aMailFailureLogsTheMessageOnlyAtDebugLevel(): void
+    {
+        $logger = $this->recordLog($this->subject);
+        $exception = new \RuntimeException('550 <user@example.invalid>: Recipient address rejected', 550);
+        (new \ReflectionMethod(EmailProvider::class, 'logSendFailure'))->invoke($this->subject, 'Failed to send verification code', 42, $exception);
+        self::assertSame([['error', 'Failed to send verification code', ['userId' => 42, 'exception' => \RuntimeException::class, 'code' => 550]]], array_values(array_filter($logger->records, static fn (array $r): bool => $r[0] === 'error')));
+        self::assertStringContainsString('user@example.invalid', $logger->records[1][2]['error']);
+        self::assertSame('debug', $logger->records[1][0]);
+    }
+    #[Test]
+    public function theMessageAfterAWrongCodeTellsWhatIsLeft(): void
+    {
+        $this->pendingCode('123456');
+        self::assertSame('Incorrect code. 2 attempts remaining.', $this->subject->verify(42, '000001')['message']);
+        self::assertSame('Incorrect code. 1 attempt remaining.', $this->subject->verify(42, '000002')['message']);
+        self::assertSame('Incorrect code. No attempts left. Please request a new code. One more try locks the account.', $this->subject->verify(42, '000003')['message']);
     }
 }

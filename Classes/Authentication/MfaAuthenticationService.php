@@ -42,7 +42,7 @@ class MfaAuthenticationService extends AbstractAuthenticationService
                 $this->logger?->info('Frontend user authenticated with the second factor', ['userId' => $userId, 'ip' => $this->authInfo['REMOTE_ADDR'] ?? '']);
                 return 200;
             }
-            $this->logger?->error('Second factor of another user, login refused', ['userId' => $userId, 'verifiedUserId' => $verifiedUserId]);
+            $this->logger?->error('Second factor of another user, login refused', ['userId' => $userId, 'verifiedUserId' => $verifiedUserId, 'ip' => $this->authInfo['REMOTE_ADDR'] ?? '']);
             return 0;
         }
         if (!FeUserRepository::isMfaActive($user)) {
