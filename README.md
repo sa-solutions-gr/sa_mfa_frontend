@@ -3,7 +3,7 @@
 Email-based Multi-Factor Authentication for TYPO3 v13 frontend users.
 
 Full documentation (installation, configuration, usage, administration, security, troubleshooting):
-[Documentation/](Documentation/Index.rst), published on docs.typo3.org with the TER release.
+[Documentation/](Documentation/Index.rst), published at https://docs.typo3.org/p/sasolutions/sa-mfa-frontend/main/en-us/
 
 ## Features
 
