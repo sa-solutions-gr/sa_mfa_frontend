@@ -32,6 +32,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Added
+- **Test runner** — `Build/runTests.sh` runs the unit and functional tests in the TYPO3 core-testing Docker images
+  for every supported PHP version (TYPO3 version from the branch); not part of the Composer package
+
+### Changed
+- **Troubleshooting** — "MFA Verification" is a plugin (content element "Insert Plugin") on TYPO3 12
+
+---
+
 ## [12.0.1] — 2026-12-20
 
 The changes of 13.0.1 for the 12.x line (TYPO3 12.4, PHP 8.1–8.4), from the same code base: plugins stay `list_type`

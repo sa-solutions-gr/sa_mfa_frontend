@@ -33,7 +33,7 @@ Debug entries can contain personal data. Set the level back afterwards.
      - Move the user to the folder that is set as storage of the login form, or change the storage of the form.
    * - Login is refused after the correct password, no code page. Log: ``MFA verification page not found, login refused``
      - No page with the MFA Verification plugin exists, or ``verificationPageId`` points to a page that is not in a site.
-     - Create a page with the content element :guilabel:`MFA Verification` or set ``verificationPageId``. See :ref:`Configuration <configuration-verification-page>`.
+     - Create a page with the plugin :guilabel:`MFA Verification` or set ``verificationPageId``. See :ref:`Configuration <configuration-verification-page>`.
    * - "Page not found" after the password
      - The verification page is hidden, deleted or restricted.
      - Make the page accessible without login.
