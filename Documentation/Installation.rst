@@ -57,12 +57,14 @@ The extension needs one page that shows the code form.
 
 1. Create a page, for example "MFA Verification".
 2. Hide it from menus. It must be accessible without login.
-3. Add the content element :guilabel:`MFA Verification` (plugin, CType ``samfafrontend_mfa``).
+3. Add a content element :guilabel:`Insert Plugin` and select the plugin :guilabel:`MFA Verification`
+   (list_type ``samfafrontend_mfa``) on the tab :guilabel:`Plugin`.
 
 .. figure:: /Images/backend-plugin-content-element.png
-   :alt: The content element "MFA Verification" on its page
+   :alt: The plugin "MFA Verification" on its page
 
-   The content element "MFA Verification" on its page.
+   The plugin "MFA Verification" on its page (screenshot from TYPO3 13; in TYPO3 12 the page module shows it as
+   plugin "MFA Verification").
 
 The extension finds this page by itself. See :ref:`Configuration <configuration-verification-page>`.
 
@@ -73,7 +75,8 @@ Users can switch email MFA on and off themselves.
 
 1. Create a page, for example "Two-factor authentication".
 2. Restrict it to logged-in users.
-3. Add the content element :guilabel:`MFA Setup` (plugin, CType ``samfafrontend_setup``).
+3. Add a content element :guilabel:`Insert Plugin` and select the plugin :guilabel:`MFA Setup`
+   (list_type ``samfafrontend_setup``) on the tab :guilabel:`Plugin`.
 4. Link to this page from your user menu.
 
 Without this page an administrator must enable MFA for each user. See :ref:`Administration <administration>`.

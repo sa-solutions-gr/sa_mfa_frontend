@@ -13,8 +13,7 @@ use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Log\LogManager;
 use TYPO3\CMS\Core\Mail\MailMessage;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Core\View\ViewFactoryData;
-use TYPO3\CMS\Core\View\ViewFactoryInterface;
+use TYPO3\CMS\Fluid\View\StandaloneView;
 use Doctrine\DBAL\ParameterType;
 /**
  * Email-based MFA provider
@@ -483,9 +482,10 @@ class EmailProvider
      */
     private function renderEmailTemplate(string $code): string
     {
-        $view = GeneralUtility::makeInstance(ViewFactoryInterface::class)->create(new ViewFactoryData(
-            templatePathAndFilename: GeneralUtility::getFileAbsFileName('EXT:sa_mfa_frontend/Resources/Private/Templates/Email/AuthCode.html'),
-        ));
+        $view = GeneralUtility::makeInstance(StandaloneView::class);
+        $view->setTemplatePathAndFilename(
+            GeneralUtility::getFileAbsFileName('EXT:sa_mfa_frontend/Resources/Private/Templates/Email/AuthCode.html')
+        );
         $view->assignMultiple([
             'code' => $code,
             'validityMinutes' => $this->settings->codeValidityMinutes(),

@@ -2,7 +2,7 @@
 
 defined('TYPO3') || die();
 
-// Plugins as content elements (CType samfafrontend_mfa / samfafrontend_setup)
+// Plugins as list_type plugins (list_type samfafrontend_mfa / samfafrontend_setup, content element "Insert Plugin")
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerPlugin(
     'SaMfaFrontend',
     'Mfa',

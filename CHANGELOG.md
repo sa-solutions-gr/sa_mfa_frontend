@@ -7,7 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 **Package**: `sa_mfa_frontend`
 **Type**: Multi-Factor Authentication for frontend users
 **Created**: December 2025
-**TYPO3**: v13.4 LTS (13.x line); v12.4 = 12.x line; v11.5 up to 1.2.x
+**TYPO3**: v12.4 LTS (12.x line, branch `12.x`); v13.4 = 13.x line (branch `main`); v11.5 up to 1.2.x
 
 ---
 
@@ -29,6 +29,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Constructor injection** — services injected instead of created with `makeInstance()` where the core allows it
 - **Quality tooling** — continuous integration (unit and functional tests on PHP 8.2–8.4), static analysis, coding standards
 - **Template styling** — visual polish of the verification and setup pages
+
+---
+
+## [12.0.1] — 2026-12-20
+
+The changes of 13.0.1 for the 12.x line (TYPO3 12.4, PHP 8.1–8.4), from the same code base: plugins stay `list_type`
+plugins, the mail template is rendered with `StandaloneView`.
+
+### Security
+- **Client IP on the security events**, **no personal data in error entries**, **user uid on failed challenges** — as in 13.0.1
+
+### Changed
+- **Immediate lock**, **message after a wrong code**, **flash messages**, **setting labels**, **lock texts**, **title and
+  description**, **logging documentation**, **package metadata**, **repository files**, **line endings** — as in 13.0.1
+- **Documentation** — reStructuredText manual for docs.typo3.org (Installation, Configuration, Usage, Administration,
+  Security, Troubleshooting), written for TYPO3 12.4 (plugin "Insert Plugin" > "MFA Verification"); the screenshots come
+  from TYPO3 13
+- **Plugin and TypoScript registration** in `Configuration/TCA/Overrides/` (`tt_content.php`, `sys_template.php`),
+  `ext_tables.php` removed — same as 13.x, supported by TYPO3 12.4
+
+### Removed
+- **Unused templates, code and labels** — as in 13.0.1
+
+### Tests
+- Unit (63) and functional (21) tests pass on TYPO3 12.4.45 with PHP 8.1 and 8.4
 
 ---
 

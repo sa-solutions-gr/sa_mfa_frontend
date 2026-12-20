@@ -97,7 +97,7 @@ When a user with MFA enters the right password, the extension needs the address 
 It looks it up like this:
 
 1. If ``verificationPageId`` is greater than 0, only this page is used.
-2. Otherwise it uses the pages that contain the content element :guilabel:`MFA Verification`.
+2. Otherwise it uses the pages that contain the plugin :guilabel:`MFA Verification`.
 3. If there are several candidates, the page in the same site as the login request is preferred.
    Otherwise the first page found is used.
 
@@ -113,8 +113,8 @@ The two plugins
    :header-rows: 1
    :widths: 25 25 50
 
-   * - Content element
-     - CType
+   * - Plugin
+     - list_type
      - Purpose
    * - MFA Verification
      - ``samfafrontend_mfa``

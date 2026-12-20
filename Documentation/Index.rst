@@ -14,11 +14,11 @@ Frontend Email MFA by SA Solutions
    * - **Composer package**
      - ``sasolutions/sa-mfa-frontend``
    * - **Version**
-     - 13.0.1 (state: beta)
+     - 12.0.1 (state: beta)
    * - **TYPO3**
-     - 13.4 LTS
+     - 12.4 LTS (for TYPO3 13.4 use version 13.x)
    * - **PHP**
-     - 8.2 – 8.4
+     - 8.1 – 8.4
    * - **License**
      - GPL-2.0-or-later
 
@@ -54,8 +54,8 @@ Features
 Requirements
 ============
 
--  TYPO3 13.4 with EXT:felogin.
--  PHP 8.2 to 8.4.
+-  TYPO3 12.4 with EXT:felogin.
+-  PHP 8.1 to 8.4.
 -  Working email sending in TYPO3.
 -  Frontend users with a record in the storage folder of the felogin form.
 

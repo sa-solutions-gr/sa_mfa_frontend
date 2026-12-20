@@ -9,11 +9,11 @@
                project-repository="https://github.com/sa-solutions-gr/sa_mfa_frontend"
                project-issues="https://github.com/sa-solutions-gr/sa_mfa_frontend/issues"
                edit-on-github="sa-solutions-gr/sa_mfa_frontend"
-               edit-on-github-branch="main"
-               typo3-core-preferred="13.4"
+               edit-on-github-branch="12.x"
+               typo3-core-preferred="12.4"
                interlink-shortcode="sasolutions/sa-mfa-frontend"/>
     <project title="Frontend Email MFA by SA Solutions"
-             release="13.0.1"
-             version="13.0"
+             release="12.0.1"
+             version="12.0"
              copyright="since 2025 by SA Solutions"/>
 </guides>

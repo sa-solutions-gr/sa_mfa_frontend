@@ -1,7 +1,5 @@
 <?php
 
-use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
-
 defined('TYPO3') || die();
 
 (function () {
@@ -15,8 +13,7 @@ defined('TYPO3') || die();
         // non-cacheable actions
         [
             \SASolutions\SaMfaFrontend\Controller\MfaController::class => 'verify, resendCode',
-        ],
-        ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
+        ]
     );
 
     // Configure MFA setup plugin
@@ -29,8 +26,7 @@ defined('TYPO3') || die();
         // non-cacheable actions
         [
             \SASolutions\SaMfaFrontend\Controller\SetupController::class => 'index, setupEmail, enableEmail, verifyEmail, confirmEmail, resendSetupCode, disableEmail',
-        ],
-        ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
+        ]
     );
     // Second factor: only this service authenticates a user with active MFA (after LoginRequirementsMiddleware)
     \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addService(

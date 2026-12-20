@@ -1,9 +1,11 @@
 # Frontend Email MFA by SA Solutions
 
-Email-based Multi-Factor Authentication for TYPO3 v13 frontend users.
+Email-based Multi-Factor Authentication for TYPO3 v12 frontend users (TYPO3 v13: branch `main`, version 13.x).
+
+Version 12.x is published on GitHub and Packagist only. The TER has version 13.x, for TYPO3 v13.
 
 Full documentation (installation, configuration, usage, administration, security, troubleshooting):
-[Documentation/](Documentation/Index.rst), published on docs.typo3.org with the TER release.
+[Documentation/](Documentation/Index.rst), also published on docs.typo3.org.
 
 ## Features
 
@@ -19,7 +21,7 @@ Full documentation (installation, configuration, usage, administration, security
 2. **Update database** in Admin Tools > Maintenance > Analyze Database Structure
 3. **Include the TypoScript**: In Site Management > TypoScript, edit the TypoScript record of your root page and add
    "MFA Frontend (sa_mfa_frontend)" under Advanced Options > Include TypoScript sets
-4. **Create a page** for MFA verification (hide from menu) and add the content element **MFA Verification**
+4. **Create a page** for MFA verification (hide from menu) and add the plugin **MFA Verification** (content element "Insert Plugin")
 5. **Clear all caches**
 
 Optionally, create a second page with the **MFA Setup** plugin to allow users to enable/disable MFA themselves.
@@ -119,7 +121,7 @@ WHERE uid = <USER_UID>;
 
 ## Requirements
 
-- TYPO3 v13.4
+- TYPO3 v12.4
 - EXT:felogin
 - Working email configuration (Admin Tools > Settings > Mail)
 
