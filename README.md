@@ -5,7 +5,7 @@ Email-based Multi-Factor Authentication for TYPO3 v12 frontend users (TYPO3 v13:
 Version 12.x is published on GitHub and Packagist only. The TER has version 13.x, for TYPO3 v13.
 
 Full documentation (installation, configuration, usage, administration, security, troubleshooting):
-[Documentation/](Documentation/Index.rst), also published on docs.typo3.org.
+[Documentation/](Documentation/Index.rst), published at https://docs.typo3.org/p/sasolutions/sa-mfa-frontend/12.x/en-us/
 
 ## Features
 
